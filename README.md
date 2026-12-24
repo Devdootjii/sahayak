@@ -40,7 +40,8 @@ Call a phone number, ask in your own language about **PM-Kisan**, **Ayushman Bha
 agent/        voice agent prompt, conversation flow, tool schema
 knowledge/    scheme facts + sources (the knowledge base)
 tools/        eligibility rules + tests
-backend/      FastAPI webhook + API
+backend/      FastAPI webhook + API + widget session proxy
+web/          public landing page with the Sarvam voice widget (/call)
 dashboard/    single-page call dashboard
 evals/        questions.json + run_eval.py
 scripts/      build_kb.py (Document AI)
@@ -60,6 +61,25 @@ uvicorn backend.main:app --reload --port 8000
 ```
 
 The webhook needs a public URL for Sarvam to reach it: use ngrok (`ngrok http 8000`) or deploy the backend (Render / Railway / Fly).
+
+## Web widget (no phone number needed)
+
+`GET /call` is a public page with the Sarvam voice widget — visitors talk to the agent straight from the browser.
+
+1. In the Sarvam dashboard open your agent -> **Deploy with Code** -> **Embed**, and copy the three IDs.
+2. Put them in `.env`:
+
+   ```
+   SAHAYAK_APP_ID=...
+   SAHAYAK_ORG_ID=...
+   SAHAYAK_WORKSPACE_ID=...
+   ```
+
+3. Restart the backend and open `http://localhost:8000/call`.
+
+How it works: the widget calls `GET /api/sarvam/orgs/{org}/workspaces/{ws}/apps/{app}/url` on this server. The server adds the `X-API-Key` header and forwards it to `https://apps.sarvam.ai/api/app-runtime/...`, returning `{url, reference_id}`. The API key never reaches the browser. The proxy is rate-limited to 30 requests per minute per IP.
+
+To share the page publicly, expose the backend with ngrok (`ngrok http 8000`) and send the `/call` link — or deploy the backend.
 
 ## Build the voice agent (dashboard, ~15 minutes)
 

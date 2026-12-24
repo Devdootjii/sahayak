@@ -5,6 +5,8 @@
 
 Endpoints
     GET  /                  dashboard
+    GET  /call              public landing page with the Sarvam web widget (no phone number needed)
+    GET  /api/sarvam/*      server-side proxy for the widget session (adds the API key)
     GET  /health
     POST /webhook/call      Sarvam Voice Agents post-call webhook (set this URL in the dashboard)
     GET  /api/calls         recent calls
@@ -16,12 +18,15 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import requests
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -33,8 +38,25 @@ DATA_DIR = Path(os.environ.get("SAHAYAK_DATA_DIR", ROOT / "backend" / "data"))
 CALLS_FILE = DATA_DIR / "calls.jsonl"
 SUMMARIES_FILE = DATA_DIR / "summaries.jsonl"
 DASHBOARD_FILE = ROOT / "dashboard" / "index.html"
+WIDGET_PAGE = ROOT / "web" / "index.html"
+APP_RUNTIME = "https://apps.sarvam.ai/api/app-runtime"
 
 app = FastAPI(title="Sahayak", version="0.1.0")
+
+# Simple in-memory rate limit for the public session proxy (per client IP).
+_PROXY_HITS: dict[str, list[float]] = defaultdict(list)
+_PROXY_LIMIT = 30  # requests per minute per IP
+
+
+def _rate_ok(ip: str) -> bool:
+    now = time.time()
+    hits = [t for t in _PROXY_HITS[ip] if now - t < 60]
+    if len(hits) >= _PROXY_LIMIT:
+        _PROXY_HITS[ip] = hits
+        return False
+    hits.append(now)
+    _PROXY_HITS[ip] = hits
+    return True
 
 
 def _now() -> str:
@@ -139,6 +161,54 @@ async def api_eligibility(request: Request) -> JSONResponse:
     except ValueError as exc:
         return JSONResponse({"error": str(exc)}, status_code=400)
     return JSONResponse(result)
+
+
+@app.get("/call")
+def call_page() -> HTMLResponse:
+    """Public page with the Sarvam voice widget (widget needs a backend proxy for the key)."""
+    html = WIDGET_PAGE.read_text(encoding="utf-8")
+    app_id = os.environ.get("SAHAYAK_APP_ID", "").strip()
+    org_id = os.environ.get("SAHAYAK_ORG_ID", "").strip()
+    workspace_id = os.environ.get("SAHAYAK_WORKSPACE_ID", "").strip()
+    configured = bool(app_id and org_id and workspace_id)
+    html = (html.replace("__APP_ID__", app_id)
+                .replace("__ORG_ID__", org_id)
+                .replace("__WORKSPACE_ID__", workspace_id))
+    if configured:
+        html = html.replace("<!--CONFIG_WARNING-->", "")
+    else:
+        html = html.replace(
+            "<!--CONFIG_WARNING-->",
+            '<div class="warn">Agent IDs not set. Add SAHAYAK_APP_ID, SAHAYAK_ORG_ID and '
+            'SAHAYAK_WORKSPACE_ID to your .env (Sarvam dashboard -> Deploy with Code -> Embed).</div>',
+        )
+    return HTMLResponse(html)
+
+
+@app.get("/api/sarvam/{path:path}")
+def sarvam_proxy(path: str, request: Request) -> Response:
+    """Forward the widget's session request to Sarvam with the API key added server-side.
+
+    The widget calls GET {session-endpoint}orgs/{org}/workspaces/{ws}/apps/{app}/url
+    and expects {url, reference_id} back. The key never reaches the browser.
+    """
+    client_ip = request.client.host if request.client else "unknown"
+    if not _rate_ok(client_ip):
+        return JSONResponse({"error": "rate limit: try again in a minute"}, status_code=429)
+
+    key = os.environ.get("SARVAM_API_KEY", "").strip()
+    if not key:
+        return JSONResponse({"error": "SARVAM_API_KEY is not set on the server"}, status_code=500)
+
+    url = f"{APP_RUNTIME}/{path}"
+    if request.url.query:
+        url += "?" + request.url.query
+    upstream = requests.get(url, headers={"X-API-Key": key}, timeout=60)
+    return Response(
+        content=upstream.content,
+        status_code=upstream.status_code,
+        media_type=upstream.headers.get("content-type", "application/json"),
+    )
 
 
 @app.get("/")

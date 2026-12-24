@@ -15,12 +15,17 @@ Code, prompt, knowledge base, dashboard aur eval taiyaar hain. Sirf ye kaam tumh
 - [ ] Web session pe 5-10 sawal poochh ke test karo (Hindi + Hinglish).
 - [ ] `python evals/run_eval.py` chalao (`SARVAM_API_KEY` set hone ke baad) — accuracy aayegi, `evals/report.json` ban jayega.
 
-## 25–26 Dec — phone number
-- [ ] Dashboard -> Deploy -> Phone Numbers: Sarvam se number rent karo, ya Exotel/Twilio/Plivo/SIP connect karo.
-- [ ] Inbound deployment banao: number ko agent se jodo.
-- [ ] Backend ko public URL do (ngrok: `ngrok http 8000`, ya Render/Railway pe deploy).
+## 25–26 Dec — browser se call (bina phone number, free)
+- [ ] Dashboard -> apne agent -> **Deploy with Code** -> **Embed** -> snippet se teen IDs copy karo.
+- [ ] `.env` mein daalo: `SAHAYAK_APP_ID`, `SAHAYAK_ORG_ID`, `SAHAYAK_WORKSPACE_ID`.
+- [ ] Backend chalao aur `http://localhost:8000/call` kholo — "Begin call" dabao, mic allow karo, baat karo.
+- [ ] Public link ke liye: `ngrok http 8000` chalao aur `https://<ngrok-url>/call` share karo.
 - [ ] Dashboard mein after-call webhook URL set karo: `https://<public-url>/webhook/call`.
-- [ ] Apne phone se call karke test karo: land question, exclusion question, eligibility verdict, Aadhaar wala safety stop.
+- [ ] Apne phone se bhi test karo (number ho to): land question, exclusion question, eligibility verdict, Aadhaar wala safety stop.
+
+## (optional) 25–26 Dec — asli phone number
+- [ ] Dashboard -> Deploy -> Phone Numbers: Sarvam se number rent karo (₹59/30 din + KYC), ya Exotel/Twilio/Plivo/SIP connect karo.
+- [ ] Inbound deployment banao: number ko agent se jodo.
 
 ## 26–28 Dec — polish
 - [ ] Jo call mein toota wo fix karo (latency, beech mein bolna, galat sunna).

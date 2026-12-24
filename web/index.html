@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak — sarkari yojnaon ka voice helpdesk</title>
+<meta name="description" content="PM-Kisan, Ayushman Bharat aur MGNREGA ke baare mein apni bhasha mein poochho — Sahayak se baat karo.">
+<style>
+  :root { --bg:#17175c; --panel:#23238a; --line:#3a3ab0; --text:#f2f2ff; --muted:#b3b3e8; --accent:#f6a623; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif; background: radial-gradient(circle at 20% 0%, #2a2aa0 0%, var(--bg) 55%); color:var(--text); min-height:100vh; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  .tag { color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); margin: 8px 0 10px; }
+  p.lead { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 640px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:28px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card b { display:block; margin-bottom:6px; font-size:16px; }
+  .card span { color:var(--muted); font-size:14px; line-height:1.4; }
+  .warn { background:#5a1f1f; border:1px solid #a33; border-radius:10px; padding:12px 14px; margin:18px 0; font-size:14px; }
+  .how { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:28px; }
+  .how h2 { margin:0 0 8px; font-size:16px; color:var(--accent); letter-spacing:.5px; text-transform:uppercase; }
+  .how ol { margin:0; padding-left:20px; color:var(--muted); line-height:1.7; font-size:14px; }
+  footer { color:var(--muted); font-size:12px; margin-top:36px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">Sarvam Year-End Hackathon · Dec 25–30</div>
+  <h1>Sahayak</h1>
+  <p class="lead">PM-Kisan, Ayushman Bharat ya MGNREGA ke baare mein apni bhasha mein poochho — seedha phone ya browser se. Sahayak jawab official documents se deta hai, aur batata hai ki aap eligible ho sakte hain ya nahi.</p>
+
+  <!--CONFIG_WARNING-->
+
+  <div class="cards">
+    <div class="card"><b>PM-Kisan</b><span>₹6,000 saal mein, teen installment — kaun eligible hai, kahan check karein.</span></div>
+    <div class="card"><b>Ayushman Bharat</b><span>₹5 lakh ka health cover — 70+ ke liye Vay Vandana card.</span></div>
+    <div class="card"><b>MGNREGA</b><span>100 din ka kaam, job card, aur kya haq hai.</span></div>
+  </div>
+
+  <div class="how">
+    <h2>Sahayak se kaise baat karein</h2>
+    <ol>
+      <li>Neeche "Begin call" button dabao (ya bottom-right wala widget button).</li>
+      <li>Browser mic ki permission maangega — Allow karo.</li>
+      <li>Apni bhasha mein bolo: "PM Kisan me kitne paise milte hain?"</li>
+      <li>Call khatam hone ke baad summary WhatsApp pe bhejne ko bol sakte ho.</li>
+    </ol>
+  </div>
+
+  <footer>Ek information service hai — sarkari office nahi. Jawab official sources se hain; final eligibility sarkar decide karti hai.</footer>
+</main>
+
+<!-- Sarvam Voice Agents web widget. The session is created by /api/sarvam/ on this server,
+     which adds the API key server-side — the key is never in this page. -->
+<script src="https://cdn.jsdelivr.net/npm/@sarvam/voice-agents-embed@1.0.0"></script>
+
+<sarvam-widget
+  session-endpoint="/api/sarvam/"
+  app-id="__APP_ID__"
+  org-id="__ORG_ID__"
+  workspace-id="__WORKSPACE_ID__"
+  user-id="sahayak-web"
+  button-text="Begin call"
+  interaction-type="call"
+></sarvam-widget>
+
+</body>
+</html>
