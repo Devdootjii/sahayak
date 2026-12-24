@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak — call dashboard</title>
+<style>
+  :root { --bg:#1b1b6e; --panel:#23238a; --line:#3a3ab0; --text:#f2f2ff; --muted:#a9a9e0; --accent:#f6a623; --ok:#4ade80; --bad:#f87171; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:28px 32px 12px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:28px; letter-spacing:.5px; }
+  header span { color:var(--accent); font-size:13px; letter-spacing:1.5px; text-transform:uppercase; }
+  main { padding:12px 32px 40px; max-width:1100px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:16px 0 24px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card .n { font-size:30px; font-weight:700; }
+  .card .l { color:var(--muted); font-size:13px; margin-top:4px; }
+  h2 { font-size:16px; letter-spacing:.6px; text-transform:uppercase; color:var(--accent); margin:26px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  input, select, button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }
+  button { background:var(--accent); color:#1b1b6e; border:none; font-weight:700; cursor:pointer; }
+  pre { background:#141452; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:13px; }
+  footer { color:var(--muted); font-size:12px; padding:0 32px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sahayak <span>call dashboard</span></h1>
+  <span>PM-Kisan · Ayushman Bharat · MGNREGA</span>
+</header>
+<main>
+  <div class="cards" id="cards"></div>
+
+  <h2>Recent calls</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Status</th><th>Duration</th><th>Language</th><th>Scheme</th><th>Turns</th></tr></thead>
+    <tbody id="calls"><tr><td colspan="6">Loading…</td></tr></tbody>
+  </table>
+
+  <h2>Eligibility check (same rules the voice agent calls)</h2>
+  <div class="row">
+    <select id="scheme">
+      <option value="pm_kisan">PM-Kisan</option>
+      <option value="ayushman_bharat">Ayushman Bharat</option>
+      <option value="mgnrega">MGNREGA</option>
+    </select>
+    <input id="profile" style="min-width:420px" value='{"land_holder": true, "excluded_category": "none"}'>
+    <button onclick="runCheck()">Check</button>
+  </div>
+  <pre id="result">—</pre>
+</main>
+<footer>Local dashboard. Data is read from backend/data/calls.jsonl.</footer>
+
+<script>
+const fmtDur = s => (s === null || s === undefined) ? "—" : Math.round(s) + "s";
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function load() {
+  try {
+    const stats = await (await fetch("/api/stats")).json();
+    const cards = [
+      ["Calls", stats.calls], ["Connected", stats.connected],
+      ["Avg duration", fmtDur(stats.avg_duration_s)], ["Languages", stats.languages.length],
+      ["Summaries queued", stats.summaries_queued],
+    ];
+    document.getElementById("cards").innerHTML = cards.map(
+      ([l, n]) => `<div class="card"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`
+    ).join("");
+
+    const data = await (await fetch("/api/calls?limit=30")).json();
+    const rows = data.calls.map(c => `<tr>
+      <td>${esc((c.received_at || "").replace("T", " ").slice(0, 16))}</td>
+      <td class="${c.status === "connected" ? "ok" : "bad"}">${esc(c.status || "—")}</td>
+      <td>${fmtDur(c.duration_s)}</td>
+      <td>${esc(c.language || "—")}</td>
+      <td>${esc(c.scheme || "—")}</td>
+      <td>${esc(c.turns ?? "—")}</td></tr>`).join("");
+    document.getElementById("calls").innerHTML = rows || '<tr><td colspan="6">No calls yet.</td></tr>';
+  } catch (e) {
+    document.getElementById("calls").innerHTML = '<tr><td colspan="6">Backend not reachable.</td></tr>';
+  }
+}
+
+async function runCheck() {
+  try {
+    const body = { scheme: document.getElementById("scheme").value,
+                   profile: JSON.parse(document.getElementById("profile").value) };
+    const r = await fetch("/api/eligibility", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify(body) });
+    document.getElementById("result").textContent = JSON.stringify(await r.json(), null, 2);
+  } catch (e) {
+    document.getElementById("result").textContent = "Error: " + e.message;
+  }
+}
+
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>

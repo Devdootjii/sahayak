@@ -1,0 +1,27 @@
+# Ayushman Bharat PM-JAY (and Ayushman Vay Vandana)
+
+Source: National Health Authority FAQ (nha.gov.in) and Press Information Bureau releases (29 Oct 2024; 12 Mar 2025; 29 Oct 2026; 22 Dec 2026). Last checked: 24 Dec 2026.
+
+## Benefit
+- Health cover of Rs 5 lakh per family per year for secondary and tertiary care hospitalisation, cashless at empanelled hospitals.
+- Covers 1,961 treatment procedures across 27 specialties (PIB, 12 March 2025).
+- Covers about 12 crore families — the bottom 40% of India's population (PIB, 22 December 2026).
+
+## Who is eligible
+- Families identified under the SECC 2011 deprivation criteria in rural areas and occupational categories in urban areas — the bottom 40% of the population.
+- All senior citizens aged 70 years and above, irrespective of income or economic status (Ayushman Vay Vandana, launched 29 October 2024).
+  - If the family is already covered under AB PM-JAY: an additional top-up cover of up to Rs 5 lakh per year, only for the members aged 70 and above (not shared with members below 70).
+  - If the family is not already covered: cover up to Rs 5 lakh per year on a family basis.
+  - The Rs 5 lakh limit is per family, so two 70+ parents in the same family share it.
+- Senior citizens aged 70 and above who have CGHS, ECHS or CAPF health cover must choose either their existing scheme or AB PM-JAY — both cannot be used together.
+- Senior citizens aged 70 and above with private health insurance, or covered under ESIC, remain eligible.
+
+## How to enrol
+- For 70+ senior citizens: Aadhaar e-KYC is mandatory, and Aadhaar is the only document needed. The card is called the Ayushman Vay Vandana card.
+- Apply at beneficiary.nha.gov.in, the Ayushman App (Android), an empanelled hospital, or a Common Service Centre (CSC).
+- A family already covered under PM-JAY: the 70+ member can be added with the "Add Member" feature on the enrolment portal and needs to redo Aadhaar e-KYC.
+- Treatment can start from the first day of enrolment; there is no waiting period.
+
+## Check eligibility
+- beneficiary.nha.gov.in — check the family name on the beneficiary list; the portal also lists the helpline number.
+- Final eligibility is decided by the National Health Authority, not by the phone assistant.

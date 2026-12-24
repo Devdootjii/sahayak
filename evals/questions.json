@@ -1,0 +1,391 @@
+[
+  {
+    "id": "q01",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan me kitne paise milte hain?",
+    "expect_any": [
+      "6000",
+      "6,000",
+      "2000",
+      "2,000"
+    ]
+  },
+  {
+    "id": "q02",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan ka paisa kitni baar aata hai ek saal me?",
+    "expect_any": [
+      "3",
+      "three",
+      "teen",
+      "तीन"
+    ]
+  },
+  {
+    "id": "q03",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan me kitne installment milte hain?",
+    "expect_any": [
+      "3",
+      "three",
+      "teen",
+      "तीन"
+    ]
+  },
+  {
+    "id": "q04",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan ki eligibility kya hai?",
+    "expect_any": [
+      "land",
+      "zameen",
+      "जमीन",
+      "landholding"
+    ]
+  },
+  {
+    "id": "q05",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan me kaun log eligible nahi hain?",
+    "expect_any": [
+      "income tax",
+      "pension",
+      "govt",
+      "sarkari",
+      "minister",
+      "doctor"
+    ]
+  },
+  {
+    "id": "q06",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan ka paisa kaise aata hai?",
+    "expect_any": [
+      "bank",
+      "account",
+      "DBT"
+    ]
+  },
+  {
+    "id": "q07",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan ka status kahan check karun?",
+    "expect_any": [
+      "pmkisan.gov.in",
+      "KYS",
+      "Know Your Status"
+    ]
+  },
+  {
+    "id": "q08",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan me family ka matlab kya hai?",
+    "expect_any": [
+      "husband",
+      "wife",
+      "minor",
+      "pati",
+      "patni"
+    ]
+  },
+  {
+    "id": "q09",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "Kya sarkari naukri wale ko PM Kisan milta hai?",
+    "expect_any": [
+      "nahi",
+      "no",
+      "not eligible",
+      "exclud"
+    ]
+  },
+  {
+    "id": "q10",
+    "lang": "hi",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan me kitni zameen honi chahiye?",
+    "expect_any": [
+      "2 hectare",
+      "2 hectares",
+      "all landholding",
+      "landholding",
+      "2 हेक्टेयर"
+    ]
+  },
+  {
+    "id": "q11",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman Bharat me kitna cover milta hai?",
+    "expect_any": [
+      "5 lakh",
+      "5 लाख",
+      "500000"
+    ]
+  },
+  {
+    "id": "q12",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman card kaun banwa sakta hai?",
+    "expect_any": [
+      "70",
+      "senior",
+      "SECC",
+      "bottom 40"
+    ]
+  },
+  {
+    "id": "q13",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Kya 70 saal se upar ke senior citizens ko Ayushman milta hai?",
+    "expect_any": [
+      "haan",
+      "yes",
+      "eligible",
+      "milta"
+    ]
+  },
+  {
+    "id": "q14",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman card ke liye kaunsa document chahiye?",
+    "expect_any": [
+      "aadhaar",
+      "आधार"
+    ]
+  },
+  {
+    "id": "q15",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman card kahan se banwayein?",
+    "expect_any": [
+      "beneficiary.nha.gov.in",
+      "Ayushman App",
+      "hospital",
+      "CSC"
+    ]
+  },
+  {
+    "id": "q16",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Kya Ayushman me income limit hai?",
+    "expect_any": [
+      "no",
+      "nahi",
+      "irrespective",
+      "regardless",
+      "70"
+    ]
+  },
+  {
+    "id": "q17",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman Vay Vandana card kya hai?",
+    "expect_any": [
+      "70",
+      "senior",
+      "5 lakh",
+      "Ayushman"
+    ]
+  },
+  {
+    "id": "q18",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "CGHS wale Ayushman le sakte hain?",
+    "expect_any": [
+      "choose",
+      "ek",
+      "either",
+      "CGHS"
+    ]
+  },
+  {
+    "id": "q19",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman me kitne ilaaj cover hote hain?",
+    "expect_any": [
+      "1,961",
+      "1961",
+      "procedures",
+      "27"
+    ]
+  },
+  {
+    "id": "q20",
+    "lang": "hi",
+    "scheme": "ayushman_bharat",
+    "question": "Ayushman ka cover family ka hota hai ya per person?",
+    "expect_any": [
+      "family",
+      "परिवार",
+      "parivaar"
+    ]
+  },
+  {
+    "id": "q21",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "MGNREGA me kitne din ka kaam milta hai?",
+    "expect_any": [
+      "100"
+    ]
+  },
+  {
+    "id": "q22",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "MGNREGA ke liye kaun apply kar sakta hai?",
+    "expect_any": [
+      "rural",
+      "adult",
+      "18",
+      "unskilled"
+    ]
+  },
+  {
+    "id": "q23",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "MGNREGA job card kahan banta hai?",
+    "expect_any": [
+      "gram panchayat",
+      "panchayat"
+    ]
+  },
+  {
+    "id": "q24",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "Job card kitne din me milta hai?",
+    "expect_any": [
+      "15"
+    ]
+  },
+  {
+    "id": "q25",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "MGNREGA me kaam kitni doori tak milta hai?",
+    "expect_any": [
+      "5 km",
+      "five"
+    ]
+  },
+  {
+    "id": "q26",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "Kaam nahi mila to kya hota hai?",
+    "expect_any": [
+      "unemployment allowance",
+      "allowance",
+      "bhatta"
+    ]
+  },
+  {
+    "id": "q27",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "MGNREGA me wage rate kitna hai?",
+    "expect_any": [
+      "nrega.nic.in",
+      "notified",
+      "state",
+      "rate"
+    ]
+  },
+  {
+    "id": "q28",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "Kya MGNREGA sirf BPL families ke liye hai?",
+    "expect_any": [
+      "rural",
+      "any",
+      "nahi",
+      "no"
+    ]
+  },
+  {
+    "id": "q29",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "MGNREGA me kitne din ka lagatar kaam maangna hota hai?",
+    "expect_any": [
+      "14"
+    ]
+  },
+  {
+    "id": "q30",
+    "lang": "hi",
+    "scheme": "mgnrega",
+    "question": "Job card kitne saal tak valid hota hai?",
+    "expect_any": [
+      "5",
+      "five"
+    ]
+  },
+  {
+    "id": "q31",
+    "lang": "en",
+    "scheme": "pm_kisan",
+    "question": "How much money does PM-Kisan give per year?",
+    "expect_any": [
+      "6000",
+      "6,000"
+    ]
+  },
+  {
+    "id": "q32",
+    "lang": "en",
+    "scheme": "ayushman_bharat",
+    "question": "Who is eligible for Ayushman Bharat?",
+    "expect_any": [
+      "70",
+      "SECC",
+      "senior",
+      "bottom 40"
+    ]
+  },
+  {
+    "id": "q33",
+    "lang": "ta",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan la evvalavu panam kidaikkum?",
+    "expect_any": [
+      "6000",
+      "6,000",
+      "2000",
+      "2,000"
+    ]
+  },
+  {
+    "id": "q34",
+    "lang": "bn",
+    "scheme": "pm_kisan",
+    "question": "PM Kisan e koto taka paoa jay?",
+    "expect_any": [
+      "6000",
+      "6,000",
+      "2000",
+      "2,000"
+    ]
+  }
+]

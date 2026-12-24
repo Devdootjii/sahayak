@@ -1,0 +1,100 @@
+{
+  "tools": [
+    {
+      "name": "eligibility_check",
+      "description": "Check whether the caller is likely eligible for one of the three Sahayak schemes. The agent collects the answers and calls this tool; the tool has the rules, not the model.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scheme": {
+            "type": "string",
+            "enum": [
+              "pm_kisan",
+              "ayushman_bharat",
+              "mgnrega"
+            ]
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "land_holder": {
+                "type": "boolean",
+                "description": "PM-Kisan: family name is in the land records"
+              },
+              "institutional_land_holder": {
+                "type": "boolean"
+              },
+              "excluded_category": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "constitutional_post",
+                  "minister_or_mp_mla",
+                  "govt_employee",
+                  "pensioner_10k_plus",
+                  "income_tax_payer",
+                  "professional",
+                  "nri"
+                ]
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "secc_list": {
+                "type": "boolean",
+                "description": "Ayushman: family is on the PM-JAY beneficiary list"
+              },
+              "rural_resident": {
+                "type": "boolean"
+              },
+              "willing_unskilled_work": {
+                "type": "boolean"
+              },
+              "has_job_card": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "scheme",
+          "profile"
+        ]
+      }
+    },
+    {
+      "name": "send_summary",
+      "description": "Queue a short WhatsApp summary for the caller after the call. The backend stores it in backend/data/summaries.jsonl and the WhatsApp sender picks it up.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Caller's number, read back and confirmed"
+          },
+          "language": {
+            "type": "string",
+            "description": "Language the summary should be written in, e.g. hi-IN"
+          },
+          "scheme": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Two or three lines: what was asked, the verdict, the next step"
+          },
+          "next_step": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "language",
+          "summary"
+        ]
+      }
+    }
+  ]
+}
