@@ -120,3 +120,11 @@ python scripts/build_kb.py data/pdfs/pmkisan_faq.pdf --lang en-IN --out knowledg
 ## Sources
 
 See `knowledge/sources.md` — every fact comes from an official page (pmkisan.gov.in, nha.gov.in, dord.gov.in, PIB, India Code).
+
+## Troubleshooting
+
+- `401 Authentication failed` from `/api/sarvam/...` even with an Active Samvaad API key —
+  see `docs/known_issues.md` (tracked, reported to Sarvam; use Test agent in the dashboard meanwhile).
+- `Agent IDs not set` banner on `/call` — check `.env` has `SAHAYAK_APP_ID`, `SAHAYAK_ORG_ID`,
+  `SAHAYAK_WORKSPACE_ID`, then restart the backend (it reads `.env` on start).
+- `404` on `/call` — old copy of the repo; run `git pull` and restart.
