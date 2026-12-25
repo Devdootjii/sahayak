@@ -18,20 +18,38 @@
   .card b { display:block; margin-bottom:6px; font-size:16px; }
   .card span { color:var(--muted); font-size:14px; line-height:1.4; }
   .warn { background:#5a1f1f; border:1px solid #a33; border-radius:10px; padding:12px 14px; margin:18px 0; font-size:14px; }
+  .callbox { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; margin:24px 0; }
+  .callrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  button.big { background:var(--accent); color:#17175c; border:none; border-radius:12px; padding:14px 24px; font-size:18px; font-weight:800; cursor:pointer; }
+  button.big:disabled { opacity:.5; cursor:not-allowed; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); border-radius:12px; padding:12px 18px; font-size:15px; cursor:pointer; }
+  #status { color:var(--muted); font-size:14px; margin-top:12px; min-height:20px; }
+  #transcript { margin-top:14px; max-height:320px; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+  .turn { padding:8px 12px; border-radius:10px; max-width:85%; font-size:14px; line-height:1.45; white-space:pre-wrap; }
+  .turn.user { background:#2f2f9e; align-self:flex-end; }
+  .turn.agent { background:#1b1b6e; border:1px solid var(--line); align-self:flex-start; }
   .how { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:28px; }
   .how h2 { margin:0 0 8px; font-size:16px; color:var(--accent); letter-spacing:.5px; text-transform:uppercase; }
   .how ol { margin:0; padding-left:20px; color:var(--muted); line-height:1.7; font-size:14px; }
   footer { color:var(--muted); font-size:12px; margin-top:36px; }
-  a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
   <div class="tag">Sarvam Year-End Hackathon · Dec 25–30</div>
   <h1>Sahayak</h1>
-  <p class="lead">PM-Kisan, Ayushman Bharat ya MGNREGA ke baare mein apni bhasha mein poochho — seedha phone ya browser se. Sahayak jawab official documents se deta hai, aur batata hai ki aap eligible ho sakte hain ya nahi.</p>
+  <p class="lead">PM-Kisan, Ayushman Bharat ya MGNREGA ke baare mein apni bhasha mein poochho — seedha browser se. Sahayak jawab official documents se deta hai, aur batata hai ki aap eligible ho sakte hain ya nahi.</p>
 
   <!--CONFIG_WARNING-->
+
+  <div class="callbox">
+    <div class="callrow">
+      <button class="big" id="startBtn">Begin call</button>
+      <button class="ghost" id="stopBtn" style="display:none">End call</button>
+    </div>
+    <div id="status">Ready. "Begin call" dabao, mic allow karo, aur apni bhasha mein bolo.</div>
+    <div id="transcript"></div>
+  </div>
 
   <div class="cards">
     <div class="card"><b>PM-Kisan</b><span>₹6,000 saal mein, teen installment — kaun eligible hai, kahan check karein.</span></div>
@@ -42,29 +60,108 @@
   <div class="how">
     <h2>Sahayak se kaise baat karein</h2>
     <ol>
-      <li>Neeche "Begin call" button dabao (ya bottom-right wala widget button).</li>
+      <li>"Begin call" button dabao.</li>
       <li>Browser mic ki permission maangega — Allow karo.</li>
       <li>Apni bhasha mein bolo: "PM Kisan me kitne paise milte hain?"</li>
-      <li>Call khatam hone ke baad summary WhatsApp pe bhejne ko bol sakte ho.</li>
+      <li>Call khatam hone ke baad "End call" dabao.</li>
     </ol>
   </div>
 
   <footer>Ek information service hai — sarkari office nahi. Jawab official sources se hain; final eligibility sarkar decide karti hai.</footer>
 </main>
 
-<!-- Sarvam Voice Agents web widget. The session is created by /api/sarvam/ on this server,
-     which adds the API key server-side — the key is never in this page. -->
-<script src="https://cdn.jsdelivr.net/npm/@sarvam/voice-agents-embed@1.0.0"></script>
+<script type="module">
+// Sahayak web call page.
+// Uses the Sarvam browser SDK with an empty apiKey and baseUrl pointing at this server's
+// /api/sarvam/ proxy. The proxy adds the real X-API-Key server-side, so the key never
+// reaches the browser. The page's IDs are filled in by the backend from .env.
+import {
+  ConversationAgent,
+  BrowserAudioInterface,
+  InteractionType,
+} from "https://cdn.jsdelivr.net/npm/@sarvam/voice-agents-sdk@0.0.42/+esm";
 
-<sarvam-widget
-  session-endpoint="/api/sarvam/"
-  app-id="__APP_ID__"
-  org-id="__ORG_ID__"
-  workspace-id="__WORKSPACE_ID__"
-  user-id="sahayak-web"
-  button-text="Begin call"
-  interaction-type="call"
-></sarvam-widget>
+const APP_ID = "__APP_ID__";
+const ORG_ID = "__ORG_ID__";
+const WORKSPACE_ID = "__WORKSPACE_ID__";
 
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const statusEl = document.getElementById("status");
+const transcriptEl = document.getElementById("transcript");
+
+let agent = null;
+
+function setStatus(text) { statusEl.textContent = text; }
+
+function addTurn(role, text) {
+  if (!text) return;
+  const div = document.createElement("div");
+  div.className = "turn " + (role === "user" ? "user" : "agent");
+  div.textContent = (role === "user" ? "You: " : "Sahayak: ") + text;
+  transcriptEl.appendChild(div);
+  transcriptEl.scrollTop = transcriptEl.scrollHeight;
+}
+
+startBtn.addEventListener("click", async () => {
+  if (!APP_ID || !ORG_ID || !WORKSPACE_ID) {
+    setStatus("Agent IDs missing. Add SAHAYAK_APP_ID, SAHAYAK_ORG_ID, SAHAYAK_WORKSPACE_ID to .env and restart the backend.");
+    return;
+  }
+  startBtn.disabled = true;
+  setStatus("Connecting… (mic permission allow karo)");
+  transcriptEl.innerHTML = "";
+  try {
+    const audioInterface = new BrowserAudioInterface(16000);
+    agent = new ConversationAgent({
+      apiKey: "",                       // proxy adds the real key server-side
+      baseUrl: "/api/sarvam/",          // same-origin proxy on this backend
+      audioInterface,
+      config: {
+        org_id: ORG_ID,
+        workspace_id: WORKSPACE_ID,
+        app_id: APP_ID,
+        user_identifier: "sahayak-web",
+        user_identifier_type: "custom",
+        interaction_type: InteractionType.CALL,
+        input_sample_rate: 16000,
+        output_sample_rate: 22050,
+      },
+      transcriptCallback: async (msg) => {
+        const text = msg?.content || msg?.text || msg?.transcript || "";
+        const role = (msg?.role || "").toLowerCase() === "user" ? "user" : "agent";
+        addTurn(role, text);
+      },
+      stateCallback: (state) => {
+        console.log("state:", state);
+      },
+    });
+
+    await agent.start();
+    const connected = await agent.waitForConnect(10);
+    if (!connected) {
+      throw new Error("Connection timed out. Check that the agent has a committed version and the IDs are correct.");
+    }
+    setStatus("Connected — bolo!");
+    stopBtn.style.display = "inline-block";
+    agent.waitForDisconnect().then(() => {
+      setStatus("Call ended.");
+      startBtn.disabled = false;
+      stopBtn.style.display = "none";
+    });
+  } catch (err) {
+    console.error(err);
+    setStatus("Error: " + (err?.message || String(err)));
+    startBtn.disabled = false;
+  }
+});
+
+stopBtn.addEventListener("click", async () => {
+  try { await agent?.stop(); } catch (e) { console.error(e); }
+  setStatus("Call ended.");
+  startBtn.disabled = false;
+  stopBtn.style.display = "none";
+});
+</script>
 </body>
 </html>
