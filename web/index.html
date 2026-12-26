@@ -39,39 +39,39 @@
   h1 .o{color:var(--orange)}
   .lead{font-size:clamp(15px,2vw,18px); color:var(--muted); max-width:620px; margin:22px 0 0; line-height:1.55}
 
-  .stage{position:relative; margin:52px 0 0; border:1px solid var(--line); border-radius:28px;
+  .stage{position:relative; margin:44px 0 0; border:1px solid var(--line); border-radius:26px;
     background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
-    padding:48px 24px 38px; text-align:center; overflow:hidden; backdrop-filter:blur(8px)}
+    padding:28px 20px 24px; text-align:center; overflow:hidden; backdrop-filter:blur(8px)}
   .stage::before{content:""; position:absolute; inset:0; pointer-events:none;
     background:radial-gradient(520px 300px at 50% 8%, rgba(254,112,59,.18), transparent 70%)}
-  .orbits{position:relative; width:300px; height:300px; margin:0 auto 14px; display:grid; place-items:center}
+  .orbits{position:relative; width:236px; height:236px; margin:0 auto 10px; display:grid; place-items:center}
   .orbit{position:absolute; border-radius:50%; border:1px solid var(--line); pointer-events:none}
   .orbit.o1{inset:0}
-  .orbit.o2{inset:34px; border-style:dashed; animation:spin 46s linear infinite}
-  .orbit.o3{inset:70px}
+  .orbit.o2{inset:28px; border-style:dashed; animation:spin 46s linear infinite}
+  .orbit.o3{inset:56px}
   .orbit.o2::before{content:""; position:absolute; top:-5px; left:50%; width:9px; height:9px; margin-left:-4.5px;
     border-radius:50%; background:var(--orange)}
   .orbit.o1::after{content:""; position:absolute; bottom:16%; right:8%; width:8px; height:8px; border-radius:50%; background:var(--cream)}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .core{width:118px; height:118px; border-radius:50%; border:none; cursor:pointer; display:grid; place-items:center;
+  .core{width:92px; height:92px; border-radius:50%; border:none; cursor:pointer; display:grid; place-items:center;
     background:linear-gradient(150deg, var(--orange2), var(--orange)); color:var(--cream);
-    box-shadow:0 0 0 10px rgba(254,112,59,.12), 0 18px 50px rgba(254,112,59,.35);
+    box-shadow:0 0 0 8px rgba(254,112,59,.12), 0 14px 40px rgba(254,112,59,.35);
     transition:transform .18s ease, box-shadow .18s ease; position:relative; z-index:2}
-  .core:hover{transform:scale(1.05); box-shadow:0 0 0 14px rgba(254,112,59,.16), 0 22px 60px rgba(254,112,59,.45)}
+  .core:hover{transform:scale(1.05); box-shadow:0 0 0 12px rgba(254,112,59,.16), 0 18px 50px rgba(254,112,59,.45)}
   .core:active{transform:scale(.97)}
   .core:disabled{opacity:.55; cursor:not-allowed}
-  .core svg{width:46px; height:46px}
+  .core svg{width:36px; height:36px}
   .core.hang{background:linear-gradient(150deg, #3a3a3a, #1a1a1a); color:var(--orange);
     box-shadow:0 0 0 10px rgba(254,112,59,.10), 0 18px 50px rgba(0,0,0,.4)}
   .core.pulse{animation:corePulse 1.8s ease-in-out infinite}
   @keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
-  .stage-title{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+  .stage-title{font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
   #status{font-size:14px; color:var(--muted); min-height:20px}
   #status.connected{color:var(--orange); font-weight:700}
 
-  #transcript{margin:20px auto 0; max-width:620px; max-height:300px; overflow:auto; display:flex; flex-direction:column; gap:8px; text-align:left}
+  #transcript{margin:16px auto 0; max-width:620px; max-height:260px; overflow:auto; display:flex; flex-direction:column; gap:8px; text-align:left}
   .turn{padding:10px 14px; border-radius:14px; max-width:84%; font-size:14px; line-height:1.5; white-space:pre-wrap;
     animation:pop .25s ease both}
   @keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
