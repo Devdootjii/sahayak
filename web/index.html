@@ -54,15 +54,16 @@
   .orbit.o1::after{content:""; position:absolute; bottom:16%; right:8%; width:8px; height:8px; border-radius:50%; background:var(--cream)}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .core{width:112px; height:112px; border:none; cursor:pointer; display:grid; place-items:center;
+  .core{width:118px; height:118px; border-radius:50%; border:none; cursor:pointer; display:grid; place-items:center;
     background:linear-gradient(150deg, var(--orange2), var(--orange)); color:var(--cream);
-    clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
-    transition:transform .18s ease, filter .18s ease; position:relative; z-index:2}
-  .core:hover{transform:scale(1.06); filter:brightness(1.08)}
+    box-shadow:0 0 0 10px rgba(254,112,59,.12), 0 18px 50px rgba(254,112,59,.35);
+    transition:transform .18s ease, box-shadow .18s ease; position:relative; z-index:2}
+  .core:hover{transform:scale(1.05); box-shadow:0 0 0 14px rgba(254,112,59,.16), 0 22px 60px rgba(254,112,59,.45)}
   .core:active{transform:scale(.97)}
   .core:disabled{opacity:.55; cursor:not-allowed}
-  .core svg{width:40px; height:40px}
-  .core.hang{background:linear-gradient(150deg, #3a3a3a, #1a1a1a); color:var(--orange)}
+  .core svg{width:46px; height:46px}
+  .core.hang{background:linear-gradient(150deg, #3a3a3a, #1a1a1a); color:var(--orange);
+    box-shadow:0 0 0 10px rgba(254,112,59,.10), 0 18px 50px rgba(0,0,0,.4)}
   .core.pulse{animation:corePulse 1.8s ease-in-out infinite}
   @keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
@@ -82,8 +83,8 @@
 
   .schemes{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:40px 0 0}
   .scheme{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:22px; position:relative;
-    transition:transform .2s ease, border-color .2s ease}
-  .scheme:hover{transform:translateY(-3px); border-color:var(--orange)}
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease}
+  .scheme:hover{transform:translateY(-4px); border-color:var(--orange); box-shadow:8px 8px 0 var(--orange)}
   .scheme .num{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--orange); margin-bottom:24px; display:block}
   .scheme b{display:block; font-size:17px; margin-bottom:6px}
   .scheme span.desc{color:var(--muted); font-size:13.5px; line-height:1.5}
