@@ -6,69 +6,146 @@
 <title>Sahayak — sarkari yojnaon ka voice helpdesk</title>
 <meta name="description" content="PM-Kisan, Ayushman Bharat aur MGNREGA ke baare mein apni bhasha mein poochho — Sahayak se baat karo.">
 <style>
-  :root { --bg:#17175c; --panel:#23238a; --line:#3a3ab0; --text:#f2f2ff; --muted:#b3b3e8; --accent:#f6a623; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif; background: radial-gradient(circle at 20% 0%, #2a2aa0 0%, var(--bg) 55%); color:var(--text); min-height:100vh; }
-  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
-  .tag { color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
-  h1 { font-size: clamp(36px, 6vw, 56px); margin: 8px 0 10px; }
-  p.lead { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 640px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:28px 0; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
-  .card b { display:block; margin-bottom:6px; font-size:16px; }
-  .card span { color:var(--muted); font-size:14px; line-height:1.4; }
-  .warn { background:#5a1f1f; border:1px solid #a33; border-radius:10px; padding:12px 14px; margin:18px 0; font-size:14px; }
-  .callbox { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; margin:24px 0; }
-  .callrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
-  button.big { background:var(--accent); color:#17175c; border:none; border-radius:12px; padding:14px 24px; font-size:18px; font-weight:800; cursor:pointer; }
-  button.big:disabled { opacity:.5; cursor:not-allowed; }
-  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); border-radius:12px; padding:12px 18px; font-size:15px; cursor:pointer; }
-  #status { color:var(--muted); font-size:14px; margin-top:12px; min-height:20px; }
-  #transcript { margin-top:14px; max-height:320px; overflow:auto; display:flex; flex-direction:column; gap:8px; }
-  .turn { padding:8px 12px; border-radius:10px; max-width:85%; font-size:14px; line-height:1.45; white-space:pre-wrap; }
-  .turn.user { background:#2f2f9e; align-self:flex-end; }
-  .turn.agent { background:#1b1b6e; border:1px solid var(--line); align-self:flex-start; }
-  .how { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:28px; }
-  .how h2 { margin:0 0 8px; font-size:16px; color:var(--accent); letter-spacing:.5px; text-transform:uppercase; }
-  .how ol { margin:0; padding-left:20px; color:var(--muted); line-height:1.7; font-size:14px; }
-  footer { color:var(--muted); font-size:12px; margin-top:36px; }
+  :root{
+    --bg:#05060c; --ink:#f5f5fb; --muted:#9092b4; --line:rgba(255,255,255,.09);
+    --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06);
+    --gold1:#ffd08a; --gold2:#ff9d2e; --violet:#6c5cff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    color:var(--ink); min-height:100vh; overflow-x:hidden;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(108,92,255,.28), transparent 62%),
+      radial-gradient(760px 460px at 92% 4%, rgba(255,157,46,.14), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(108,92,255,.16), transparent 62%),
+      var(--bg);
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:64px 64px; mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  }
+  .page{position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:28px 24px 80px}
+
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:56px}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:800; font-size:20px; letter-spacing:.2px}
+  .mark{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; font-weight:900;
+    color:#1a1200; background:linear-gradient(135deg, var(--gold1), var(--gold2)); box-shadow:0 6px 24px rgba(255,157,46,.28)}
+  .pill{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:8px 14px; background:var(--card)}
+
+  .hero{text-align:center; margin-bottom:38px}
+  .eyebrow{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold1); margin:0 0 14px}
+  h1{font-size:clamp(44px, 8vw, 84px); line-height:1; margin:0; letter-spacing:-.03em;
+    background:linear-gradient(180deg,#ffffff 20%, #b9b8e8 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{font-size:clamp(15px,2vw,18px); color:var(--muted); max-width:620px; margin:16px auto 0; line-height:1.55}
+
+  .call-card{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:34px 28px; text-align:center;
+    backdrop-filter:blur(10px); box-shadow:0 30px 80px rgba(0,0,0,.45); position:relative; overflow:hidden}
+  .call-card::before{content:""; position:absolute; inset:-1px; border-radius:26px; padding:1px; pointer-events:none;
+    background:linear-gradient(140deg, rgba(255,208,138,.5), transparent 35%, transparent 70%, rgba(108,92,255,.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude}
+
+  .ring{position:relative; width:128px; height:128px; margin:6px auto 18px; display:grid; place-items:center}
+  .ring::before, .ring::after{content:""; position:absolute; inset:0; border-radius:50%; border:1px solid rgba(255,157,46,.35);
+    animation:ripple 2.6s ease-out infinite}
+  .ring::after{animation-delay:1.3s}
+  @keyframes ripple{0%{transform:scale(.82); opacity:.9}100%{transform:scale(1.35); opacity:0}}
+  .call-btn{width:104px; height:104px; border-radius:50%; border:none; cursor:pointer; display:grid; place-items:center;
+    background:linear-gradient(135deg, var(--gold1), var(--gold2)); color:#1a1200;
+    box-shadow:0 14px 40px rgba(255,157,46,.35); transition:transform .18s ease, box-shadow .18s ease}
+  .call-btn:hover{transform:scale(1.05); box-shadow:0 18px 50px rgba(255,157,46,.5)}
+  .call-btn:active{transform:scale(.97)}
+  .call-btn:disabled{opacity:.55; cursor:not-allowed}
+  .call-btn svg{width:42px; height:42px}
+  .call-btn.hang{background:linear-gradient(135deg,#ff8b8b,#f04a4a); color:#2a0606; box-shadow:0 14px 40px rgba(240,74,74,.35)}
+
+  #status{color:var(--muted); font-size:14px; margin-top:4px; min-height:20px}
+  #status.connected{color:#7ef0a8}
+
+  #transcript{margin-top:18px; max-height:300px; overflow:auto; display:flex; flex-direction:column; gap:9px; text-align:left}
+  .turn{padding:10px 14px; border-radius:14px; max-width:82%; font-size:14px; line-height:1.5; white-space:pre-wrap;
+    animation:pop .25s ease both}
+  @keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .turn.user{background:rgba(108,92,255,.18); border:1px solid rgba(108,92,255,.35); align-self:flex-end}
+  .turn.agent{background:rgba(255,255,255,.05); border:1px solid var(--line); align-self:flex-start}
+
+  .warn{background:rgba(255,90,90,.12); border:1px solid rgba(255,90,90,.35); border-radius:12px; padding:12px 14px;
+    margin:0 0 18px; font-size:13.5px; color:#ffb3b3}
+
+  .schemes{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:34px 0 0}
+  .scheme{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; transition:border-color .2s, transform .2s}
+  .scheme:hover{border-color:rgba(255,208,138,.45); transform:translateY(-2px)}
+  .scheme .ico{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; margin-bottom:12px;
+    background:rgba(255,157,46,.12); color:var(--gold1); font-size:18px}
+  .scheme b{display:block; font-size:16px; margin-bottom:6px}
+  .scheme span{color:var(--muted); font-size:13.5px; line-height:1.5}
+
+  .how{margin-top:34px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 24px}
+  .how h2{margin:0 0 12px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold1)}
+  .how ol{margin:0; padding-left:20px; color:var(--muted); line-height:1.85; font-size:14px}
+  .how ol b{color:var(--ink); font-weight:600}
+
+  footer{margin-top:34px; text-align:center; color:var(--muted); font-size:12px; line-height:1.6}
+
+  @media (max-width:760px){
+    .schemes{grid-template-columns:1fr}
+    .nav{margin-bottom:36px}
+    .pill{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="tag">Sarvam Year-End Hackathon · Dec 25–30</div>
-  <h1>Sahayak</h1>
-  <p class="lead">PM-Kisan, Ayushman Bharat ya MGNREGA ke baare mein apni bhasha mein poochho — seedha browser se. Sahayak jawab official documents se deta hai, aur batata hai ki aap eligible ho sakte hain ya nahi.</p>
+<div class="page">
+
+  <header class="nav">
+    <div class="brand"><span class="mark">S</span> Sahayak</div>
+    <span class="pill">Sarvam Year-End Hackathon · Dec 25–30</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Voice helpdesk · India</p>
+    <h1>Sahayak</h1>
+    <p class="lead">PM-Kisan, Ayushman Bharat ya MGNREGA ke baare mein apni bhasha mein poochho. Sahayak jawab official documents se deta hai, aur batata hai ki aap eligible ho sakte hain ya nahi.</p>
+  </section>
 
   <!--CONFIG_WARNING-->
 
-  <div class="callbox">
-    <div class="callrow">
-      <button class="big" id="startBtn">Begin call</button>
-      <button class="ghost" id="stopBtn" style="display:none">End call</button>
+  <section class="call-card">
+    <div class="ring">
+      <button class="call-btn" id="startBtn" aria-label="Begin call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/>
+        </svg>
+      </button>
     </div>
-    <div id="status">Ready. "Begin call" dabao, mic allow karo, aur apni bhasha mein bolo.</div>
+    <div style="font-weight:700; font-size:17px; margin-bottom:4px">Begin call</div>
+    <div id="status">Mic allow karo, aur apni bhasha mein bolo.</div>
     <div id="transcript"></div>
-  </div>
+  </section>
 
-  <div class="cards">
-    <div class="card"><b>PM-Kisan</b><span>₹6,000 saal mein, teen installment — kaun eligible hai, kahan check karein.</span></div>
-    <div class="card"><b>Ayushman Bharat</b><span>₹5 lakh ka health cover — 70+ ke liye Vay Vandana card.</span></div>
-    <div class="card"><b>MGNREGA</b><span>100 din ka kaam, job card, aur kya haq hai.</span></div>
-  </div>
+  <section class="schemes">
+    <div class="scheme"><div class="ico">₹</div><b>PM-Kisan</b><span>₹6,000 saal mein, teen installment — kaun eligible hai, kahan check karein.</span></div>
+    <div class="scheme"><div class="ico">✚</div><b>Ayushman Bharat</b><span>₹5 lakh ka health cover — 70+ ke liye Ayushman Vay Vandana card.</span></div>
+    <div class="scheme"><div class="ico">⛏</div><b>MGNREGA</b><span>100 din ka kaam, job card, aur aapke kya haq hain.</span></div>
+  </section>
 
-  <div class="how">
+  <section class="how">
     <h2>Sahayak se kaise baat karein</h2>
     <ol>
-      <li>"Begin call" button dabao.</li>
-      <li>Browser mic ki permission maangega — Allow karo.</li>
-      <li>Apni bhasha mein bolo: "PM Kisan me kitne paise milte hain?"</li>
-      <li>Call khatam hone ke baad "End call" dabao.</li>
+      <li><b>Phone icon</b> dabao — browser mic ki permission maangega, Allow karo.</li>
+      <li>Apni bhasha mein bolo: <b>"PM Kisan me kitne paise milte hain?"</b></li>
+      <li>Eligibility poochho: <b>"Kya main eligible hoon?"</b> — Sahayak kuch sawal poochhega.</li>
+      <li>Call khatam karne ke liye wahi button dobara dabao.</li>
     </ol>
-  </div>
+  </section>
 
   <footer>Ek information service hai — sarkari office nahi. Jawab official sources se hain; final eligibility sarkar decide karti hai.</footer>
-</main>
+</div>
 
 <script type="module">
 // Sahayak web call page.
@@ -86,13 +163,16 @@ const ORG_ID = "__ORG_ID__";
 const WORKSPACE_ID = "__WORKSPACE_ID__";
 
 const startBtn = document.getElementById("startBtn");
-const stopBtn = document.getElementById("stopBtn");
 const statusEl = document.getElementById("status");
 const transcriptEl = document.getElementById("transcript");
 
 let agent = null;
+let onCall = false;
 
-function setStatus(text) { statusEl.textContent = text; }
+function setStatus(text, connected = false) {
+  statusEl.textContent = text;
+  statusEl.classList.toggle("connected", connected);
+}
 
 function addTurn(role, text) {
   if (!text) return;
@@ -103,7 +183,19 @@ function addTurn(role, text) {
   transcriptEl.scrollTop = transcriptEl.scrollHeight;
 }
 
+function setHang(on) {
+  onCall = on;
+  startBtn.classList.toggle("hang", on);
+  startBtn.setAttribute("aria-label", on ? "End call" : "Begin call");
+}
+
 startBtn.addEventListener("click", async () => {
+  if (onCall) {
+    try { await agent?.stop(); } catch (e) { console.error(e); }
+    setHang(false);
+    setStatus("Call ended.");
+    return;
+  }
   if (!APP_ID || !ORG_ID || !WORKSPACE_ID) {
     setStatus("Agent IDs missing. Add SAHAYAK_APP_ID, SAHAYAK_ORG_ID, SAHAYAK_WORKSPACE_ID to .env and restart the backend.");
     return;
@@ -132,9 +224,6 @@ startBtn.addEventListener("click", async () => {
         const role = (msg?.role || "").toLowerCase() === "user" ? "user" : "agent";
         addTurn(role, text);
       },
-      stateCallback: (state) => {
-        console.log("state:", state);
-      },
     });
 
     await agent.start();
@@ -142,25 +231,18 @@ startBtn.addEventListener("click", async () => {
     if (!connected) {
       throw new Error("Connection timed out. Check that the agent has a committed version and the IDs are correct.");
     }
-    setStatus("Connected — bolo!");
-    stopBtn.style.display = "inline-block";
+    startBtn.disabled = false;
+    setHang(true);
+    setStatus("Connected — bolo!", true);
     agent.waitForDisconnect().then(() => {
+      setHang(false);
       setStatus("Call ended.");
-      startBtn.disabled = false;
-      stopBtn.style.display = "none";
     });
   } catch (err) {
     console.error(err);
     setStatus("Error: " + (err?.message || String(err)));
     startBtn.disabled = false;
   }
-});
-
-stopBtn.addEventListener("click", async () => {
-  try { await agent?.stop(); } catch (e) { console.error(e); }
-  setStatus("Call ended.");
-  startBtn.disabled = false;
-  stopBtn.style.display = "none";
 });
 </script>
 </body>

@@ -7,9 +7,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2323238a'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f6a623' font-family='Arial' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0b0b3b; --bg2:#17175c; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
-    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
-    --text:#f4f4ff; --muted:#a3a3d6; --accent:#f6a623; --accent2:#ffc55c;
+    --bg:#05060c; --bg2:#0b0c1a; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.18);
+    --text:#f5f5fb; --muted:#9092b4; --accent:#ffb347; --accent2:#ffd08a;
     --ok:#4ade80; --bad:#f87171; --info:#60a5fa; --warn:#fbbf24;
     --radius:18px;
   }
@@ -19,9 +19,10 @@
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, Arial, sans-serif;
     color:var(--text); min-height:100vh;
     background:
-      radial-gradient(1100px 600px at 12% -10%, rgba(88,88,255,.45), transparent 60%),
-      radial-gradient(900px 500px at 95% 0%, rgba(246,166,35,.10), transparent 55%),
-      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 55%, #08082c 100%);
+      radial-gradient(900px 520px at 12% -8%, rgba(108,92,255,.28), transparent 62%),
+      radial-gradient(760px 460px at 92% 4%, rgba(255,157,46,.14), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(108,92,255,.16), transparent 62%),
+      var(--bg);
     background-attachment: fixed;
   }
   .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
@@ -30,8 +31,8 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
   .brand{display:flex;align-items:center;gap:14px}
   .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
-    background:linear-gradient(135deg,#2a2aa8,#1a1a6e);border:1px solid var(--line2);
-    font-weight:800;font-size:22px;color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    background:linear-gradient(135deg, var(--accent2), var(--accent));border:1px solid transparent;
+    font-weight:900;font-size:22px;color:#1a1200;box-shadow:0 8px 24px rgba(255,157,46,.3)}
   .brand h1{margin:0;font-size:24px;letter-spacing:.3px}
   .brand .sub{margin:2px 0 0;color:var(--muted);font-size:13px}
   .top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -40,7 +41,7 @@
   .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 2s infinite}
   @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
   .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;
-    padding:11px 16px;border-radius:12px;background:var(--accent);color:#17175c;border:none;cursor:pointer}
+    padding:11px 16px;border-radius:12px;background:var(--accent);color:#1a1200;border:none;cursor:pointer}
   .btn:hover{background:var(--accent2)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2);font-weight:600}
   .btn.ghost:hover{background:var(--panel2)}
@@ -50,7 +51,7 @@
   .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;
     position:relative;overflow:hidden}
   .kpi::after{content:"";position:absolute;inset:auto -30px -50px auto;width:120px;height:120px;border-radius:50%;
-    background:radial-gradient(circle,rgba(246,166,35,.18),transparent 70%)}
+    background:radial-gradient(circle,rgba(255,157,46,.18),transparent 70%)}
   .kpi .v{font-size:34px;font-weight:800;line-height:1.05;letter-spacing:.5px}
   .kpi .l{color:var(--muted);font-size:12.5px;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
   .kpi .n{color:var(--muted);font-size:12px;margin-top:4px}
@@ -66,7 +67,7 @@
   .bar-row{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:12px;font-size:13px}
   .bar-name{color:var(--text)}
   .bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#6d6dff,#f6a623);transition:width .5s ease}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet,#6c5cff),var(--accent));transition:width .5s ease}
   .bar-n{text-align:right;color:var(--muted)}
 
   /* table */
@@ -99,7 +100,7 @@
   .field{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--text)}
   .field input[type=number]{width:84px;background:rgba(255,255,255,.06);border:1px solid var(--line);
     border-radius:8px;color:var(--text);padding:7px 9px;font-size:13.5px}
-  .field select{background:#1c1c66;border:1px solid var(--line);border-radius:8px;color:var(--text);
+  .field select{background:#12132a;border:1px solid var(--line);border-radius:8px;color:var(--text);
     padding:7px 9px;font-size:13px;max-width:170px}
   .switch{position:relative;width:42px;height:24px;flex:none}
   .switch input{opacity:0;width:0;height:0}
