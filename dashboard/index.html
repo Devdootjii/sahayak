@@ -115,6 +115,20 @@
 
   footer{margin-top:28px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+  /* entrance + motion */
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes grow{from{width:0}}
+  .kpi{animation:rise .5s ease both}
+  .kpi:nth-child(1){animation-delay:.02s}.kpi:nth-child(2){animation-delay:.08s}
+  .kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.2s}
+  .kpi:nth-child(5){animation-delay:.26s}
+  .card{animation:rise .55s ease both}
+  .grid > div:nth-child(2) .card{animation-delay:.12s}
+  .bar-fill{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+  .chip{transition:border-color .2s,color .2s}
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
   @media (max-width:980px){
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid{grid-template-columns:1fr}
@@ -203,9 +217,21 @@ function renderKpis(st){
     ["Languages", (st.languages || []).length, "heard so far"],
     ["Summaries queued", st.summaries_queued, "WhatsApp follow-ups"],
   ];
-  $("kpis").innerHTML = items.map(([l, v, n]) =>
-    `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></div>`
+  $("kpis").innerHTML = items.map(([l, v, n], i) =>
+    `<div class="kpi"><div class="v" data-target="${esc(v)}" id="kv${i}">${esc(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></div>`
   ).join("");
+  items.forEach(([l, v], i) => {
+    const num = parseFloat(String(v).replace(/[^0-9.]/g, ""));
+    if (!isFinite(num) || String(v).replace(/[0-9.]/g, "") !== "") return;  // only plain numbers
+    const el = $("kv" + i);
+    const start = performance.now(), dur = 650;
+    const tick = now => {
+      const t = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(num * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 }
 
 /* ---------- bars ---------- */
