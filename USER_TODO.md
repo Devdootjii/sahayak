@@ -1,5 +1,7 @@
 # Sahayak — tumhe kya karna hai (checklist)
 
+Status: 26 Dec — agent + KB + `/call` page chal rahe hain. Eval 22/34. Baaki: public link (ngrok), failing sawal, demo video.
+
 Code, prompt, knowledge base, dashboard aur eval taiyaar hain. Sirf ye kaam tumhe karne hain — har ek mein ~10–20 minute.
 
 ## Aaj (24 Dec) — setup
