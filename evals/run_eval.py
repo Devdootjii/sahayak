@@ -35,6 +35,24 @@ API_URL = "https://api.sarvam.ai/v2/chat/completions"
 DEFAULT_MODEL = "sarvam-105b-conversations"
 
 
+def _load_dotenv() -> None:
+    """Read KEY=VALUE lines from .env into os.environ (existing env vars win)."""
+    env_path = ROOT / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_dotenv()
+
+
 def system_prompt() -> str:
     prompt = PROMPT_FILE.read_text(encoding="utf-8")
     if "---" in prompt:
@@ -86,9 +104,11 @@ def main() -> int:
         print(f"\n{len(questions)} questions")
         return 0
 
-    key = os.environ.get("SARVAM_API_KEY", "").strip()
+    # The chat API uses the regular Indus key (sk_...), not the Samvaad key.
+    # Set SAHAYAK_CHAT_API_KEY for it; falls back to SARVAM_API_KEY.
+    key = (os.environ.get("SAHAYAK_CHAT_API_KEY") or os.environ.get("SARVAM_API_KEY") or "").strip()
     if not key:
-        print("SARVAM_API_KEY is not set. Get a free key on Indus (dashboard -> API keys).", file=sys.stderr)
+        print("No API key. Add SAHAYAK_CHAT_API_KEY=sk_... (Indus key) to .env.", file=sys.stderr)
         return 1
 
     system = system_prompt()
