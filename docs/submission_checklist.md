@@ -2,7 +2,7 @@
 
 Scoring: leaderboard 10% (progress, Sarvam products used, build streak, posts, product feedback) + judges 90%.
 
-Status as of **26 December 2026** (Day 2).
+Status as of **27 December 2026** (Day 3).
 
 ## One-time setup (before Dec 25 kickoff)
 - [x] Join the Sarvam Discord (hackathon channel) — updates, teammates, help
@@ -21,15 +21,14 @@ Status as of **26 December 2026** (Day 2).
 - [x] `/call` page works end-to-end from the browser ("Begin call" -> talk -> transcript)
 
 ## Eval (26 Dec)
-- [x] Eval run done — 22/34 = 64.7% (hi 21/30, en 1/2, ta 0/1, bn 0/1); `evals/report.json` in repo
-- [ ] Fix the failing questions and re-run — see list below
+- [x] Eval run done — 32/34 = 94.1% (hi 28/30, en 2/2, ta 1/1, bn 1/1); `evals/report.json` in repo
+- [x] Fix the failing questions and re-run (keyword fixes + KB CGHS note + language rule)
 - [ ] Update README with the final accuracy numbers
 
 ## Public link + webhook (26–27 Dec)
-- [ ] Install ngrok (`winget install Ngrok.Ngrok`), add authtoken, run `ngrok http 8000`
-- [ ] Share `https://<ngrok-url>/call` as the public demo link
-- [ ] Set the after-call webhook in the Samvaad dashboard: `https://<ngrok-url>/webhook/call`
-- [ ] (optional) Rent a phone number (₹59/30 days + KYC) and create an inbound deployment
+- [x] Deployed on Render — https://sahayak-1hi1.onrender.com/call
+- [x] Webhook endpoint live: https://sahayak-1hi1.onrender.com/webhook/call (inbound payload handled; web calls logged via /api/log-web-call)
+- [ ] (optional) Rent a phone number (₹59/30 days + KYC) and create an inbound deployment; pick the saved webhook in the deployment
 
 ## Before Dec 30 submissions close
 - [ ] Demo video recorded (docs/demo_script.md)
