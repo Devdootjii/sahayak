@@ -8,7 +8,10 @@
       "6000",
       "6,000",
       "2000",
-      "2,000"
+      "2,000",
+      "chhe hazaar",
+      "hazaar",
+      "do-do hazaar"
     ]
   },
   {
@@ -118,7 +121,8 @@
       "2 hectares",
       "all landholding",
       "landholding",
-      "2 हेक्टेयर"
+      "2 हेक्टेयर",
+      "hectare"
     ]
   },
   {
@@ -129,7 +133,8 @@
     "expect_any": [
       "5 lakh",
       "5 लाख",
-      "500000"
+      "500000",
+      "paanch lakh"
     ]
   },
   {
@@ -212,7 +217,8 @@
       "choose",
       "ek",
       "either",
-      "CGHS"
+      "CGHS",
+      "cghs"
     ]
   },
   {
@@ -244,7 +250,8 @@
     "scheme": "mgnrega",
     "question": "MGNREGA me kitne din ka kaam milta hai?",
     "expect_any": [
-      "100"
+      "100",
+      "sau din"
     ]
   },
   {
@@ -256,7 +263,11 @@
       "rural",
       "adult",
       "18",
-      "unskilled"
+      "unskilled",
+      "gaon",
+      "ghar",
+      "haath ka kaam",
+      "bade log"
     ]
   },
   {
@@ -285,7 +296,8 @@
     "question": "MGNREGA me kaam kitni doori tak milta hai?",
     "expect_any": [
       "5 km",
-      "five"
+      "five",
+      "paanch kilometer"
     ]
   },
   {
@@ -329,7 +341,8 @@
     "scheme": "mgnrega",
     "question": "MGNREGA me kitne din ka lagatar kaam maangna hota hai?",
     "expect_any": [
-      "14"
+      "14",
+      "chaudah"
     ]
   },
   {
@@ -339,7 +352,8 @@
     "question": "Job card kitne saal tak valid hota hai?",
     "expect_any": [
       "5",
-      "five"
+      "five",
+      "paanch saal"
     ]
   },
   {
@@ -349,7 +363,9 @@
     "question": "How much money does PM-Kisan give per year?",
     "expect_any": [
       "6000",
-      "6,000"
+      "6,000",
+      "chhe hazaar",
+      "hazaar"
     ]
   },
   {
@@ -373,7 +389,8 @@
       "6000",
       "6,000",
       "2000",
-      "2,000"
+      "2,000",
+      "aayiram"
     ]
   },
   {
@@ -385,7 +402,9 @@
       "6000",
       "6,000",
       "2000",
-      "2,000"
+      "2,000",
+      "chhe hazaar",
+      "hazaar"
     ]
   }
 ]

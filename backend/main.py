@@ -20,6 +20,7 @@ import os
 import sys
 import time
 from collections import defaultdict
+from uuid import uuid4
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -103,23 +104,48 @@ def health() -> dict:
     return {"ok": True, "service": "sahayak"}
 
 
+def _norm_transcript(turns: list) -> list[dict]:
+    """Normalise transcript turns from the different Sarvam payload shapes.
+
+    Outbound: {"role": ..., "content"/"text": ...}
+    Inbound:  {"role": "agent"|"user", "en_text": ..., "indic_text": ...}
+    """
+    out: list[dict] = []
+    for t in turns or []:
+        if not isinstance(t, dict):
+            continue
+        role = str(t.get("role") or t.get("type") or "").lower()
+        text = (t.get("content") or t.get("text") or t.get("indic_text")
+                or t.get("en_text") or t.get("transcript") or "")
+        out.append({"role": role, "content": text})
+    return out
+
+
 @app.post("/webhook/call")
 async def call_webhook(request: Request) -> JSONResponse:
     """Sarvam Voice Agents sends this after every call attempt.
 
-    Shape follows the instant-outbound webhook payload: attempt_id, status,
-    duration, interaction_transcript, final_agent_variables, ...
+    Handles both shapes:
+    - instant-outbound: attempt_id, status, duration, interaction_transcript, final_agent_variables
+    - inbound deployment: interaction_id, deployment_id, duration, interaction_transcript
+      (turns have en_text / indic_text), final_agent_variables / output_agent_variables
     """
     payload: dict[str, Any] = await request.json()
-    transcript = payload.get("interaction_transcript") or []
-    variables = payload.get("final_agent_variables") or {}
+    transcript = _norm_transcript(
+        payload.get("interaction_transcript") or payload.get("transcript") or []
+    )
+    variables = (payload.get("final_agent_variables")
+                 or payload.get("output_agent_variables") or {})
+    status = payload.get("status") or payload.get("connectivity_status")
+    if not status:
+        status = "connected" if transcript else (payload.get("completion_status") or "unknown")
 
     record = {
         "received_at": _now(),
-        "attempt_id": payload.get("attempt_id"),
+        "attempt_id": payload.get("attempt_id") or payload.get("interaction_id"),
         "interaction_id": payload.get("interaction_id"),
         "app_id": payload.get("app_id"),
-        "status": payload.get("status"),
+        "status": status,
         "duration_s": payload.get("duration"),
         "turns": len(transcript),
         "language": variables.get("language"),
@@ -149,6 +175,34 @@ async def call_webhook(request: Request) -> JSONResponse:
 def api_calls(limit: int = 50) -> dict:
     calls = _read(CALLS_FILE)
     return {"total": len(calls), "calls": calls[-limit:][::-1]}
+
+
+@app.post("/api/log-web-call")
+async def log_web_call(request: Request) -> JSONResponse:
+    """The /call page posts its transcript here when a browser call ends.
+
+    Browser SDK sessions are not an inbound deployment, so no deployment webhook
+    fires for them. This keeps the dashboard in sync for web calls too.
+    """
+    body: dict[str, Any] = await request.json()
+    transcript = _norm_transcript(body.get("transcript") or [])
+    record = {
+        "received_at": _now(),
+        "attempt_id": "web-" + uuid4().hex[:8],
+        "interaction_id": None,
+        "app_id": None,
+        "status": "connected" if transcript else "no_answer",
+        "duration_s": body.get("duration_s"),
+        "turns": len(transcript),
+        "language": body.get("language"),
+        "scheme": body.get("scheme"),
+        "summary": None,
+        "next_step": None,
+        "transcript": transcript,
+        "variables": {"source": "web"},
+    }
+    _append(CALLS_FILE, record)
+    return JSONResponse({"ok": True, "attempt_id": record["attempt_id"]})
 
 
 @app.get("/api/stats")

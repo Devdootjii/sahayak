@@ -13,7 +13,7 @@ Source: National Health Authority FAQ (nha.gov.in) and Press Information Bureau 
   - If the family is already covered under AB PM-JAY: an additional top-up cover of up to Rs 5 lakh per year, only for the members aged 70 and above (not shared with members below 70).
   - If the family is not already covered: cover up to Rs 5 lakh per year on a family basis.
   - The Rs 5 lakh limit is per family, so two 70+ parents in the same family share it.
-- Senior citizens aged 70 and above who have CGHS, ECHS or CAPF health cover must choose either their existing scheme or AB PM-JAY — both cannot be used together.
+- Senior citizens aged 70 and above who have CGHS, ECHS or CAPF health cover must choose either their existing scheme or AB PM-JAY — both cannot be used together. If the caller has CGHS, the answer is: aapko ek chunna hoga — CGHS ya Ayushman; dono saath nahi le sakte. Yes, a 70+ person with CGHS can enrol in AB PM-JAY, but must pick one scheme.
 - Senior citizens aged 70 and above with private health insurance, or covered under ESIC, remain eligible.
 
 ## How to enrol

@@ -186,6 +186,8 @@ const transcriptEl = document.getElementById("transcript");
 
 let agent = null;
 let onCall = false;
+let turnsLog = [];
+let callStart = 0;
 
 function setStatus(text, connected = false) {
   statusEl.textContent = text;
@@ -194,11 +196,22 @@ function setStatus(text, connected = false) {
 
 function addTurn(role, text) {
   if (!text) return;
+  turnsLog.push({role, content: text});
   const div = document.createElement("div");
   div.className = "turn " + (role === "user" ? "user" : "agent");
   div.textContent = (role === "user" ? "You: " : "Sahayak: ") + text;
   transcriptEl.appendChild(div);
   transcriptEl.scrollTop = transcriptEl.scrollHeight;
+}
+
+function logWebCall() {
+  if (!turnsLog.length) return;
+  const duration_s = Math.round((Date.now() - callStart) / 1000);
+  fetch("/api/log-web-call", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({transcript: turnsLog, duration_s}),
+  }).catch(() => {});
 }
 
 function setHang(on) {
@@ -213,6 +226,7 @@ startBtn.addEventListener("click", async () => {
     try { await agent?.stop(); } catch (e) { console.error(e); }
     setHang(false);
     setStatus("Call ended.");
+    logWebCall();
     return;
   }
   if (!APP_ID || !ORG_ID || !WORKSPACE_ID) {
@@ -222,6 +236,8 @@ startBtn.addEventListener("click", async () => {
   startBtn.disabled = true;
   setStatus("Connecting… (mic permission allow karo)");
   transcriptEl.innerHTML = "";
+  turnsLog = [];
+  callStart = Date.now();
   try {
     const audioInterface = new BrowserAudioInterface(16000);
     agent = new ConversationAgent({
@@ -256,6 +272,7 @@ startBtn.addEventListener("click", async () => {
     agent.waitForDisconnect().then(() => {
       setHang(false);
       setStatus("Call ended.");
+      logWebCall();
     });
   } catch (err) {
     console.error(err);
