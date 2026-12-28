@@ -1,5 +1,7 @@
 # Sahayak — voice-first helpdesk for Indian government schemes
 
+**Live:** https://sahayak-1hi1.onrender.com/call · **Dashboard:** https://sahayak-1hi1.onrender.com/ · **Eval:** 32/34 (94.1%)
+
 **Sarvam Year-End Hackathon 2026 (Dec 25–30) submission.**
 
 Call a phone number, ask in your own language about **PM-Kisan**, **Ayushman Bharat (PM-JAY)** or **MGNREGA**, and get an answer from official documents — plus a deterministic eligibility check and a WhatsApp summary after the call.

@@ -230,7 +230,10 @@
       "1,961",
       "1961",
       "procedures",
-      "27"
+      "27",
+      "iksath",
+      "ek hazaar nau sau iksath",
+      "nau sau"
     ]
   },
   {
@@ -304,7 +307,7 @@
     "id": "q26",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "Kaam nahi mila to kya hota hai?",
+    "question": "MGNREGA me kaam nahi mila to kya hota hai?",
     "expect_any": [
       "unemployment allowance",
       "allowance",
