@@ -18,7 +18,7 @@
 </p>
 
 <p align="center"><b>Sahayak is a voice-first helpdesk for Indian government schemes.</b><br>
-Call or open a page, ask in your own language about <b>PM-Kisan</b>, <b>Ayushman Bharat PM-JAY</b> or <b>MGNREGA</b>,
+Call or open a page, ask in your own language about <b>PM-Kisan</b>, <b>Ayushman Bharat PM-JAY</b> or <b>VB-G RAM G (Gramin)</b>,
 and get an answer grounded in official documents — plus a deterministic eligibility check and a live call dashboard.</p>
 
 ---

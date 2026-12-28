@@ -17,7 +17,14 @@ Every fact in `knowledge/*.md` comes from these official pages. Re-check them be
 - PIB, 22 December 2026 — 12 crore families, bottom 40%: https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353018
 - Enrolment portal: https://beneficiary.nha.gov.in
 
-## MGNREGA
+## VB-G RAM G (Gramin) — replaced MGNREGA on 1 July 2026
+- PIB FAQ — Viksit Bharat-G RAM G Act, 2025 (11 May 2026): https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511
+- PIB — notification and repeal of MGNREGA (11 May 2026): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259703
+- PIB — VB-G RAM G in force from 1 July 2026 (28 July 2026): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2290638
+- PIB — 125 days, unemployment allowance, DBT-SPARSH (31 July 2026): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292527
+- PIB — MGNREGS discontinued, VB-G RAM G from 01.07.2026 (22 Dec 2026): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353297
+
+## Earlier MGNREGA (repealed 1 July 2026)
 - The Mahatma Gandhi National Rural Employment Guarantee Act, 2005 (India Code): https://www.indiacode.nic.in/handle/123456789/2014
 - Schedule II — job cards, demand for work, 15 days, 5 km: https://upload.indiacode.nic.in/schedulefile?aid=AC_CEN_18_21_00009_200542_1517807324969&rid=375
 - Ministry of Rural Development FAQ (dord.gov.in): https://www.dord.gov.in/static/uploads/2024/07/3db2b06857ab06ac745f9ee60f655df8.pdf

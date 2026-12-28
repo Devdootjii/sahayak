@@ -135,7 +135,7 @@
       <div class="mark">S</div>
       <div>
         <h1>Sahayak</h1>
-        <p class="sub">Voice helpdesk for Indian government schemes · PM-Kisan · Ayushman Bharat · MGNREGA</p>
+        <p class="sub">Voice helpdesk for Indian government schemes · PM-Kisan · Ayushman Bharat · VB-G RAM G</p>
       </div>
     </div>
     <div class="top-actions">
@@ -171,7 +171,7 @@
         <div class="tabs" id="tabs">
           <button class="tab active" data-scheme="pm_kisan">PM-Kisan</button>
           <button class="tab" data-scheme="ayushman_bharat">Ayushman Bharat</button>
-          <button class="tab" data-scheme="mgnrega">MGNREGA</button>
+          <button class="tab" data-scheme="mgnrega">VB-G RAM G</button>
         </div>
         <div class="fields" id="fields"></div>
         <div style="margin-top:14px"><button class="btn" id="checkBtn">Check eligibility</button></div>
@@ -197,7 +197,7 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtDur = s => (s === null || s === undefined) ? "—" : Math.round(s) + "s";
 const fmtTime = t => (t || "").replace("T", " ").slice(5, 16);
-const schemeName = s => ({pm_kisan:"PM-Kisan", ayushman_bharat:"Ayushman Bharat", mgnrega:"MGNREGA"}[s] || (s || "—"));
+const schemeName = s => ({pm_kisan:"PM-Kisan", ayushman_bharat:"Ayushman Bharat", mgnrega:"VB-G RAM G"}[s] || (s || "—"));
 
 /* ---------- KPIs ---------- */
 function renderKpis(st){
@@ -306,7 +306,7 @@ const SCHEMES = {
     {key:"rural_resident", type:"switch", label:"Lives in a rural area"},
     {key:"age", type:"number", label:"Age (years)"},
     {key:"willing_unskilled_work", type:"switch", label:"Willing to do unskilled manual work"},
-    {key:"has_job_card", type:"switch", label:"Has a MGNREGA job card"}
+    {key:"has_job_card", type:"switch", label:"Has a Gramin Rozgar Guarantee Card (or e-KYC job card)"}
   ]
 };
 let currentScheme = "pm_kisan";

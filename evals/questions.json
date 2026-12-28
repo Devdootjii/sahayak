@@ -268,17 +268,19 @@
     "id": "q21",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA me kitne din ka kaam milta hai?",
+    "question": "VB-G RAM G me kitne din ka kaam milta hai?",
     "expect_any": [
-      "100",
-      "sau din"
+      "125",
+      "ek sau pachchees",
+      "ek sau pachchis",
+      "ek sau pachees"
     ]
   },
   {
     "id": "q22",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA ke liye kaun apply kar sakta hai?",
+    "question": "VB-G RAM G ke liye kaun apply kar sakta hai?",
     "expect_any": [
       "rural",
       "adult",
@@ -294,7 +296,7 @@
     "id": "q23",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA job card kahan banta hai?",
+    "question": "Gramin Rozgar Guarantee Card kahan banta hai?",
     "expect_any": [
       "gram panchayat",
       "panchayat"
@@ -304,7 +306,7 @@
     "id": "q24",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "Job card kitne din me milta hai?",
+    "question": "Kaam ke liye apply karne ke kitne din me employment milni chahiye?",
     "expect_any": [
       "15"
     ]
@@ -313,22 +315,20 @@
     "id": "q25",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA me kaam kitni doori tak milta hai?",
+    "question": "Kaam 5 km se door mile to kya milta hai?",
     "expect_any": [
-      "5 km",
-      "five",
-      "paanch kilometer",
-      "5 kilometer",
-      "paanch km",
-      "kilometer",
-      "doori"
+      "10%",
+      "10 percent",
+      "das percent",
+      "extra wage",
+      "10"
     ]
   },
   {
     "id": "q26",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA me kaam nahi mila to kya hota hai?",
+    "question": "VB-G RAM G me kaam nahi mila to kya hota hai?",
     "expect_any": [
       "unemployment allowance",
       "allowance",
@@ -339,19 +339,20 @@
     "id": "q27",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA me wage rate kitna hai?",
+    "question": "VB-G RAM G me wage rate kitna hai?",
     "expect_any": [
-      "nrega.nic.in",
       "notified",
+      "wage rate",
       "state",
-      "rate"
+      "rate",
+      "existing"
     ]
   },
   {
     "id": "q28",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "Kya MGNREGA sirf BPL families ke liye hai?",
+    "question": "Kya VB-G RAM G sirf BPL families ke liye hai?",
     "expect_any": [
       "rural",
       "any",
@@ -363,21 +364,26 @@
     "id": "q29",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "MGNREGA me kitne din ka lagatar kaam maangna hota hai?",
+    "question": "Purana MGNREGA job card valid hai kya?",
     "expect_any": [
-      "14",
-      "chaudah"
+      "e-kyc",
+      "valid",
+      "guarantee card",
+      "haan"
     ]
   },
   {
     "id": "q30",
     "lang": "hi",
     "scheme": "mgnrega",
-    "question": "Job card kitne saal tak valid hota hai?",
+    "question": "Kya MGNREGA abhi bhi lagu hai?",
     "expect_any": [
-      "5",
-      "five",
-      "paanch saal"
+      "nahi",
+      "repeal",
+      "vb-g ram g",
+      "vb g ram g",
+      "1 july",
+      "july 2026"
     ]
   },
   {

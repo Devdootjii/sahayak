@@ -137,7 +137,7 @@ def check_mgnrega(p: dict) -> dict:
     if not p.get("rural_resident"):
         return _result(
             "mgnrega", "likely_not_eligible",
-            ["MGNREGA is for rural households."],
+            ["VB-G RAM G (Gramin) is for rural households."],
             "Urban households are not covered.",
         )
     if p["age"] < 18:
@@ -149,22 +149,24 @@ def check_mgnrega(p: dict) -> dict:
     if not p.get("willing_unskilled_work"):
         return _result(
             "mgnrega", "likely_not_eligible",
-            ["MGNREGA work is unskilled manual work."],
+            ["VB-G RAM G work is unskilled manual work."],
             "The scheme covers unskilled manual work only.",
         )
 
     if p.get("has_job_card"):
         return _result(
             "mgnrega", "likely_eligible",
-            ["Adult member of a rural household, and already has a job card."],
-            "Apply for work at the Gram Panchayat (oral or written). Work must be given within "
-            "15 days, normally within 5 km of the village.",
+            ["Adult member of a rural household, and already has a Gramin Rozgar Guarantee Card "
+             "(or an e-KYC MGNREGA job card)."],
+            "Demand work at the Gram Panchayat (oral, written or online). Employment must be "
+            "given within 15 days. VB-G RAM G guarantees 125 days of work a year.",
         )
     return _result(
         "mgnrega", "likely_eligible",
         ["Adult member of a rural household, willing to do unskilled manual work."],
-        "Register at the Gram Panchayat for a free job card. It is issued within 15 days and "
-        "is valid for at least 5 years.",
+        "Register at the Gram Panchayat for a Gramin Rozgar Guarantee Card (an old e-KYC "
+        "MGNREGA job card stays valid until the new card is issued). VB-G RAM G guarantees "
+        "125 days of work a year.",
     )
 
 

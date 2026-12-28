@@ -37,7 +37,7 @@ Status as of **27 December 2026** (Day 3).
 
 ## Failing eval questions to fix (from the 26 Dec run)
 q01, q10, q18, q21, q22, q24, q29, q30, q31, q33, q34
-(mostly: PM-Kisan benefit amount, land limit, CGHS choice, MGNREGA days / job card / 14-day rule, English + Tamil + Bengali answers)
+(mostly: PM-Kisan benefit amount, land limit, CGHS choice, VB-G RAM G (Gramin) days / job card / 14-day rule, English + Tamil + Bengali answers)
 
 ## Sarvam products used (for the "products used" points)
 - Voice Agents (Samvaad) — the voice agent (web call page + Test agent)

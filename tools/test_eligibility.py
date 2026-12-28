@@ -45,7 +45,7 @@ def run() -> None:
     # MGNREGA
     r = check("mgnrega", {"rural_resident": True, "age": 30, "willing_unskilled_work": True,
                           "has_job_card": False})
-    assert r["verdict"] == "likely_eligible" and "job card" in r["next_step"].lower(), r
+    assert r["verdict"] == "likely_eligible" and "guarantee card" in r["next_step"].lower(), r
 
     r = check("mgnrega", {"rural_resident": True, "age": 16, "willing_unskilled_work": True})
     assert r["verdict"] == "likely_not_eligible", r
