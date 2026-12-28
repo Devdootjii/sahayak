@@ -92,12 +92,20 @@ JUDGE_SYSTEM = (
 )
 
 
-def judge(question: str, answer: str, key: str, model: str = "sarvam-105b") -> bool:
-    """Fallback check: ask the model whether a keyword-missed answer is still correct."""
+def judge(question: str, answer: str, key: str, context: str = "",
+          model: str = "sarvam-105b") -> bool:
+    """Fallback check: ask the model whether a keyword-missed answer is still correct.
+
+    The knowledge base is passed as reference so the judge can tell a correct answer
+    from a wrong one (e.g. PM-Kisan land limit: no cap since June 2019).
+    """
+    system = JUDGE_SYSTEM
+    if context:
+        system += "\n\nREFERENCE KNOWLEDGE (use it to check the answer):\n" + context[:14000]
     body = {
         "model": model,
         "messages": [
-            {"role": "system", "content": JUDGE_SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": f"QUESTION: {question}\nANSWER: {answer}"},
         ],
         "temperature": 0,
@@ -152,7 +160,7 @@ def main() -> int:
             passed = any(k.lower() in low for k in q["expect_any"])
             if not passed and answer and not args.no_judge:
                 try:
-                    if judge(q["question"], answer, key):
+                    if judge(q["question"], answer, key, system):
                         passed, judged = True, True
                 except Exception:
                     pass

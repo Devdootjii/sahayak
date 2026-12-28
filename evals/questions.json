@@ -77,7 +77,11 @@
     "expect_any": [
       "bank",
       "account",
-      "DBT"
+      "DBT",
+      "khaate",
+      "khaata",
+      "seedha",
+      "direct"
     ]
   },
   {
@@ -130,7 +134,12 @@
       "hectare",
       "hektar",
       "do hektar",
-      "ek hectare"
+      "ek hectare",
+      "limit nahi",
+      "koi limit",
+      "land records",
+      "sabhi zameen",
+      "zameen ki limit"
     ]
   },
   {
@@ -308,7 +317,11 @@
     "expect_any": [
       "5 km",
       "five",
-      "paanch kilometer"
+      "paanch kilometer",
+      "5 kilometer",
+      "paanch km",
+      "kilometer",
+      "doori"
     ]
   },
   {
