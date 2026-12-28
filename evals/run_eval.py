@@ -108,7 +108,10 @@ def judge(question: str, answer: str, key: str, model: str = "sarvam-105b") -> b
     if resp.status_code != 200:
         raise RuntimeError(f"judge HTTP {resp.status_code}")
     text = (resp.json()["choices"][0]["message"].get("content") or "").strip()
-    return text.upper().startswith("YES")
+    # tolerate markdown like "**YES** — ...", "Yes, ...", quotes
+    import re as _re
+    cleaned = _re.sub(r"^[^A-Za-z]+", "", text)
+    return cleaned.upper().startswith("YES")
 
 
 def main() -> int:
