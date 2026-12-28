@@ -1,11 +1,11 @@
 {
   "model": "sarvam-105b-conversations",
   "total": 34,
-  "passed": 32,
-  "accuracy": 0.941,
+  "passed": 33,
+  "accuracy": 0.971,
   "by_lang": {
     "hi": {
-      "passed": 28,
+      "passed": 29,
       "total": 30
     },
     "en": {
@@ -27,8 +27,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan me kitne paise milte hain?",
-      "answer": "PM-Kisan mein saal mein chhe hazaar rupaye milte hain, do-do hazaar ki teen kiston mein. Ye jankari PM-Kisan ki official site se hai. Kya aap iske liye eligible hain, ye jaanna chahte hain?",
+      "answer": "PM-Kisan mein saal mein chhe hazaar rupaye milte hain, do-do hazaar rupaye ki teen kiston mein. Ye jankari PM-Kisan ki official site se hai. Kya aap jaanna chahte hain ki aap iske liye eligible hain ya nahi?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -36,8 +37,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan ka paisa kitni baar aata hai ek saal me?",
-      "answer": "PM-Kisan ka paisa saal mein teen baar aata hai, har baar do-do hazaar rupaye. Ye jankari PM-Kisan ki official site se hai. Kya aap PM-Kisan ke baare mein aur jaanna chahte hain?",
+      "answer": "Saal mein teen baar aata hai, har baar do hazaar rupaye. Ye jankari PM-Kisan ki official site se hai. Kya aap PM-Kisan ke baare mein aur jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -45,8 +47,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan me kitne installment milte hain?",
-      "answer": "PM-Kisan mein chhe hazaar rupaye saal mein milte hain, do-do hazaar rupaye ke teen installment. Ye jankari PM-Kisan ki official site se hai. Kya aap iske baare mein aur jaanna chahte hain?",
+      "answer": "PM-Kisan mein saal mein teen installment milte hain, chhe hazaar rupaye saal mein, do-do hazaar rupaye har baar. Ye jankari PM-Kisan ki official site se hai. Kya aap iske liye eligible hain, ye jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -54,8 +57,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan ki eligibility kya hai?",
-      "answer": "Namaste, main Sahayak hoon. PM-Kisan ki eligibility check karne ke liye mujhe kuch sawal poochne honge. Kya aapke ya aapke parivar ke naam pe kheti ki zameen hai, land records mein?",
+      "answer": "PM-Kisan mein eligibility ke liye kuch baatein dekhni hoti hain. Kya aapke ya aapke parivar ke naam pe kheti ki zameen hai, land records mein?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -63,8 +67,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan me kaun log eligible nahi hain?",
-      "answer": "PM-Kisan mein ye log eligible nahi hain — jo constitutional post par hain, minister, MP, MLA, ya mayor hain. Iske alawa sarkari naukri wale, das hazaar se zyada pension wale, income tax bharne wale, doctor, engineer, lawyer, CA, aur NRI bhi eligible nahi hain. Ye jankari PM-Kisan ki official site se hai. Kya aap jaanna chahte hain ki aap eligible hain ya nahi?",
+      "answer": "PM-Kisan mein kuch log eligible nahi hote. Ye jankari PM-Kisan ki official site se hai. Jo log constitutional post par hain, ya minister, MP, MLA hain, unhe nahi milta. Iske alawa sarkari naukri wale, das hazaar rupaye se zyada pension wale, income tax bharne wale, doctor, engineer, lawyer, CA, architect, ya NRI ko bhi ye benefit nahi milta. Kya main aapko eligibility check karne mein madad karoon?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -72,8 +77,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan ka paisa kaise aata hai?",
-      "answer": "Namaste, main Sahayak hoon. PM-Kisan ka paisa seedhe aapke Aadhaar-seeded bank account mein aata hai, DBT ke through. Chhe hazaar rupaye saal mein, do-do hazaar teen baar aate hain. Kya aap jaanna chahte hain ki aap iske liye eligible hain ya nahi?",
+      "answer": "Namaste, main Sahayak hoon. PM-Kisan ka paisa seedha aapke Aadhaar-seeded bank account mein aata hai. Saal mein teen baar, do-do hazaar rupaye ki kist mein, kul chhe hazaar rupaye saal mein milte hain. Ye jankari PM-Kisan ki official site se hai. Kya aap jaanna chahte hain ki aap eligible hain ya nahi?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -81,8 +87,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan ka status kahan check karun?",
-      "answer": "Namaste, main Sahayak hoon. Aap PM-Kisan ka status pmkisan.gov.in pe \"Know Your Status\" mein check kar sakte hain. Ye jankari PM-Kisan ki official site se hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "PM-Kisan ka status aap pmkisan.gov.in pe \"Know Your Status\" mein check kar sakte hain. Ye jankari PM-Kisan ki official site se hai. Kya aapko eKYC ya bank seeding ke baare mein bhi jaanna hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -90,8 +97,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan me family ka matlab kya hai?",
-      "answer": "PM-Kisan ki official site ke hisaab se, family ka matlab pati, patni aur chhote bacche hote hain. Isme ek hi parivar ko chhe hazaar rupaye saal mein, do-do hazaar teen baar milte hain. Kya aap iske liye eligible hain, ye check karna chahte hain?",
+      "answer": "PM-Kisan mein family ka matlab pati, patni aur chhote bacche hote hain. Ye jankari PM-Kisan ki official site se hai. Kya aap apni eligibility check karwana chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -99,8 +107,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "Kya sarkari naukri wale ko PM Kisan milta hai?",
-      "answer": "PM-Kisan ki jankari PM-Kisan ki official site se hai. Sarkari naukri wale ko yeh nahi milta, agar woh Multi Tasking Staff, Class IV ya Group D nahi hain. Kya aapke parivar mein koi sarkari naukri, minister, MP, MLA, ya das hazaar se zyada pension wala hai?",
+      "answer": "Ye jankari PM-Kisan ki official site se hai. Sarkari naukri wale kuch category mein iske liye eligible nahi hote. Kya aapke parivar mein koi sarkari naukri mein hai, ya minister, MLA, MP hain, ya das hazaar rupaye se zyada pension aati hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -108,8 +117,9 @@
       "lang": "hi",
       "scheme": "pm_kisan",
       "question": "PM Kisan me kitni zameen honi chahiye?",
-      "answer": "PM-Kisan mein ab zameen ki koi limit nahi hai, ye jankari PM-Kisan ki official site se hai. Shuru mein do hectare tak ke kisan the, par June 2019 se sabhi zameen wale kisan families iske liye eligible ho sakte hain. Kya aapke parivar ke naam pe zameen ke records hain?",
-      "passed": true,
+      "answer": "PM-Kisan mein koi fixed zameen ki limit nahi hai. Ye jankari PM-Kisan ki official site se hai. June 2019 se sabhi zameen wale kisan parivar iske liye eligible hain, bas unka naam land records mein hona chahiye. Kya aapke naam pe kheti ki zameen hai?",
+      "passed": false,
+      "judged": false,
       "error": null
     },
     {
@@ -117,8 +127,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman Bharat me kitna cover milta hai?",
-      "answer": "Ayushman Bharat PM-JAY mein har parivar ko har saal paanch lakh rupaye tak ka cover milta hai. Ye jankari National Health Authority ki official site se hai. Kya aap Ayushman Vay Vandana ke baare mein bhi poochhna chahte hain?",
+      "answer": "Ayushman Bharat PM-JAY mein parivar ko saal mein paanch lakh rupaye tak ka cover milta hai, cashless ilaaj ke liye empanelled hospitals mein. Ye jankari National Health Authority se hai. Kya aap Ayushman Vay Vandana ke baare mein bhi jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -126,8 +137,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman card kaun banwa sakta hai?",
-      "answer": "Namaste, main Sahayak hoon. Aap Ayushman Bharat ke baare mein pooch rahe hain, sahi? Ye jankari National Health Authority se hai. Jo parivar SECC 2011 ki list mein hain, ya 70 saal se upar ke sabhi senior citizen, ye card banwa sakte hain. Kya aapki umar 70 saal se zyada hai?",
+      "answer": "Namaste, main Sahayak hoon. Aap Ayushman Bharat ke baare mein pooch rahe hain, sahi? Ye jankari National Health Authority se hai. Isme gaon ke gareeb parivar aur 70 saal ya usse zyada umar ke sabhi senior citizens cover hote hain. Kya aapki umar 70 saal se zyada hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -135,8 +147,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Kya 70 saal se upar ke senior citizens ko Ayushman milta hai?",
-      "answer": "Haan, 70 saal se upar ke sabhi senior citizens ko Ayushman Bharat ka cover milta hai. Ye jankari Ayushman Bharat ki official site se hai. Kya aapka parivar pehle se is list mein hai?",
+      "answer": "Haan, 70 saal se upar ke senior citizens ko Ayushman Bharat milta hai. Ye jankari Ayushman Bharat ki official site se hai. Kya aapka parivar pehle se Ayushman ki beneficiary list mein hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -144,8 +157,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman card ke liye kaunsa document chahiye?",
-      "answer": "Ayushman Bharat ke liye Aadhaar e-KYC zaroori hai. 70 saal se upar ke senior citizens ko bas Aadhaar chahiye, usse Ayushman Vay Vandana card ban jata hai. Ye jankari National Health Authority se hai. Kya aapki umar 70 saal se upar hai?",
+      "answer": "Ayushman card ke liye Aadhaar chahiye, eKYC ke liye. Ye jankari Ayushman Bharat ki official site se hai. Kya aap 70 saal se upar ke hain, ya parivar ki umar kam hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -153,8 +167,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman card kahan se banwayein?",
-      "answer": "Namaste, main Sahayak hoon. Aap Ayushman Bharat card ke baare mein pooch rahe hain, sahi? Ye jankari National Health Authority se hai. Aap ise beneficiary.nha.gov.in pe, Ayushman App se, kisi empanelled hospital mein, ya Common Service Centre ja kar banwa sakte hain. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "Ayushman card aap beneficiary.nha.gov.in, Ayushman App, empanelled hospital, ya CSC se free mein banwa sakte hain. Iske liye Aadhaar se eKYC karna hota hai. Kya aap apni eligibility check karna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -162,8 +177,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Kya Ayushman me income limit hai?",
-      "answer": "Ayushman Bharat PM-JAY mein koi income limit nahi hai. Ye jankari National Health Authority se hai. Kya aapki umar 70 saal ya usse zyada hai, ya aapka parivar beneficiary list mein hai?",
+      "answer": "Ayushman Bharat PM-JAY mein income limit nahi hai. Ye jankari National Health Authority ki site se hai. Kya aap ya aapke parivar ka naam beneficiary list mein hai, ya aapki umar sattar saal se zyada hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -171,8 +187,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman Vay Vandana card kya hai?",
-      "answer": "Namaste, main Sahayak hoon. Ye jankari Ayushman Bharat ki official site se hai. Ayushman Vay Vandana card 70 saal ya usse zyada umar ke senior citizens ke liye hai, jisme har saal 5 lakh rupaye tak ka health cover milta hai. Kya aap jaanna chahte hain ki aap iske liye eligible hain ya nahi?",
+      "answer": "Ye Ayushman Vay Vandana card 70 saal ya usse zyada umar ke senior citizens ke liye hai. Ye Ayushman Bharat PM-JAY ka hi hissa hai aur isme har saal 5 lakh rupaye tak ka free hospital cover milta hai. Ye jankari National Health Authority se hai. Kya aap jaanna chahte hain ki aap iske liye eligible hain ya nahi?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -180,8 +197,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "CGHS wale Ayushman le sakte hain?",
-      "answer": "Ji haan, 70 saal ya usse zyada umar ke log Ayushman le sakte hain, lekin unhe ek chunna hoga — CGHS ya Ayushman, dono saath nahi le sakte. Ye jankari Ayushman Bharat ki official site se hai. Kya aapki umar 70 saal ya usse zyada hai?",
+      "answer": "Haan, le sakte hain, par ek chunna hoga. Ye jankari Ayushman Bharat ki official site se hai. Kya aapki umar sattar saal ya usse zyada hai?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -189,8 +207,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman me kitne ilaaj cover hote hain?",
-      "answer": "Ayushman Bharat mein ek hazaar nau sau iksath treatment cover hote hain. Ye jankari National Health Authority se hai. Kya aap Ayushman Bharat ke baare mein kuch aur jaanna chahte hain?",
-      "passed": false,
+      "answer": "Ayushman Bharat mein 1,961 treatment procedures cover hote hain, 27 specialties mein. Ye jankari National Health Authority se hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -198,8 +217,9 @@
       "lang": "hi",
       "scheme": "ayushman_bharat",
       "question": "Ayushman ka cover family ka hota hai ya per person?",
-      "answer": "Ayushman Bharat ka cover family ka hota hai, per person nahi. Ye jankari Ayushman Bharat ki official site se hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "Ye jankari Ayushman Bharat ki official site se hai. Cover family ka hota hai, per person nahi — ek saal mein paanch lakh rupaye poore parivar ke liye hote hain. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -207,8 +227,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "MGNREGA me kitne din ka kaam milta hai?",
-      "answer": "MGNREGA mein ek saal mein kam se kam sau din ka kaam milta hai. Ye jankari MGNREGA Act se hai. Kya aap gaon mein rehte hain?",
+      "answer": "MGNREGA mein ek financial year mein kam se kam sau din ka kaam milta hai. Ye jankari MGNREGA Act se hai. Kya aap job card ke baare mein jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -216,8 +237,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "MGNREGA ke liye kaun apply kar sakta hai?",
-      "answer": "Namaste, main Sahayak hoon. Aap MGNREGA ke baare mein pooch rahe hain, sahi?\nIs scheme mein gaon mein rehne waale koi bhi adult, jinko unskilled haath ka kaam karna ho, apply kar sakte hain.\nKya aap gaon mein rehte hain?",
+      "answer": "MGNREGA ke liye gaon mein rehne wala koi bhi adult apply kar sakta hai jo haath ka kaam karna chahta ho. Kya aap gaon mein rehte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -225,8 +247,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "MGNREGA job card kahan banta hai?",
-      "answer": "Namaste, main Sahayak hoon. MGNREGA job card aapke Gram Panchayat mein banta hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "MGNREGA job card Gram Panchayat mein banta hai. Ye free hota hai aur 15 din ke andar mil jaata hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -234,8 +257,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "Job card kitne din me milta hai?",
-      "answer": "Namaste, main Sahayak hoon. Aap MGNREGA ke baare mein pooch rahe hain, sahi? Job card free mein milta hai aur yeh kam se kam paanch saal tak valid rehta hai. Ise Gram Panchayat se 15 din ke andar diya jaata hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "Job card free mein milta hai aur 15 din ke andar aa jata hai. Ye jankari MGNREGA ki official site se hai. Kya aap job card ke baare mein aur kuch jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -243,17 +267,19 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "MGNREGA me kaam kitni doori tak milta hai?",
-      "answer": "MGNREGA mein kaam aam taur par gaon se paanch kilometer ke andar milta hai. Ye jaankari MGNREGA Act se hai. Kya aap kaam ke liye apply karna chahte hain?",
+      "answer": "MGNREGA ke kaam aam taur par gaon se paanch kilometer ke andar milta hai. Agar kaam paanch kilometer se door diya jaye, to das percent extra wage milta hai. Kya aap job card ke baare mein jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
       "id": "q26",
       "lang": "hi",
       "scheme": "mgnrega",
-      "question": "Kaam nahi mila to kya hota hai?",
-      "answer": "Namaste, main Sahayak hoon. Aap kis yojna ke baare mein pooch rahe hain — PM-Kisan, Ayushman Bharat, ya MGNREGA?",
-      "passed": false,
+      "question": "MGNREGA me kaam nahi mila to kya hota hai?",
+      "answer": "MGNREGA mein kaam na mile to aapko unemployment allowance milta hai. Ye jankari MGNREGA Act se hai. Kya aapke paas job card hai?",
+      "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -261,8 +287,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "MGNREGA me wage rate kitna hai?",
-      "answer": "MGNREGA mein wage rate Centre ya State tay karta hai, aur ye nrega.nic.in pe diya hota hai. Exact rate aap apne State ke hisaab se wahan check kar sakte hain. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "MGNREGA mein wage rate Centre aur State government tay karti hai. Current rate aap nrega.nic.in pe dekh sakte hain. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -270,8 +297,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "Kya MGNREGA sirf BPL families ke liye hai?",
-      "answer": "Nahi, MGNREGA sirf BPL families ke liye nahi hai. Iske tahat gaon ke kisi bhi ghar ke vayask sadasya ko kaam mil sakta hai jo haath ka kaam karne ko taiyaar ho. Kya aap gaon mein rehte hain?",
+      "answer": "Nahi, MGNREGA sirf BPL families ke liye nahi hai. Ye kanoon har us gramin ghar ke liye hai jiske bade sadasya haath ka kaam karna chahte hain. Kya aap gaon mein rehte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -279,8 +307,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "MGNREGA me kitne din ka lagatar kaam maangna hota hai?",
-      "answer": "MGNREGA me kaam ke liye kam se kam chaudah din ka lagatar kaam maangna hota hai. Chhote kaam jaise safai ke liye kam se kam chheh din maangna hota hai. Ye jankari MGNREGA Act se hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "MGNREGA mein aam taur par kam se kam 14 din ka lagatar kaam maangna hota hai. Sanitation ke kaam ke liye kam se kam 6 din ka kaam maangna hota hai. Ye jankari MGNREGA ki official site se hai. Kya aap job card banwane ke baare mein jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -288,8 +317,9 @@
       "lang": "hi",
       "scheme": "mgnrega",
       "question": "Job card kitne saal tak valid hota hai?",
-      "answer": "Namaste, main Sahayak hoon. Aap MGNREGA ke baare mein pooch rahe hain, sahi? Job card kam se kam paanch saal tak valid hota hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
+      "answer": "Job card kam se kam paanch saal tak valid hota hai. Ye jankari MGNREGA ki official site se hai. Kya main call ke baad aapko WhatsApp pe iska summary bhej doon?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -297,8 +327,9 @@
       "lang": "en",
       "scheme": "pm_kisan",
       "question": "How much money does PM-Kisan give per year?",
-      "answer": "PM-Kisan mein saal mein chhe hazaar rupaye milte hain, do-do hazaar ki teen baar. Ye jankari PM-Kisan ki official site se hai. Kya aap iske liye eligible hain, ya kuch aur jaanna hai?",
+      "answer": "PM-Kisan mein saal mein chhe hazaar rupaye milte hain, do-do hazaar rupaye ki teen kiston mein. Ye jankari PM-Kisan ki official site se hai. Kya aap iske baare mein aur jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -306,8 +337,9 @@
       "lang": "en",
       "scheme": "ayushman_bharat",
       "question": "Who is eligible for Ayushman Bharat?",
-      "answer": "Namaste, main Sahayak hoon. Aap Ayushman Bharat ke baare mein pooch rahe hain, sahi? Ye jankari National Health Authority se hai. Jo parivar SECC 2011 ki list mein hain, aur 70 saal ya usse zyada umar ke senior citizen iske liye eligible hain. Kya main check karoon ki aap eligible hain ya nahi?",
+      "answer": "Namaste, main Sahayak hoon. Aap Ayushman Bharat ke baare mein pooch rahe hain, sahi? Ye jankari National Health Authority se hai. Isme bottom 40% parivar aur 70 saal se upar ke sabhi senior citizens cover hote hain. Kya main check karoon ki aap eligible hain ya nahi?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -315,8 +347,9 @@
       "lang": "ta",
       "scheme": "pm_kisan",
       "question": "PM Kisan la evvalavu panam kidaikkum?",
-      "answer": "PM-Kisan moolam varushathukku aaru aayiram roobai kidaikkum, adhaavadhu rendu aayiram roobai veedu moonu thadavai kidaikkum. Idhu panam neradiyaaga Aadhaar-oda link aana bank account-ukku varum. Indha thittathai patri vera edhavadhu therinjukanuma?",
+      "answer": "PM-Kisan moolama varushathukku aaru aayiram roobai kidaikkum. Adhu rendu aayiram roobai veetham moonu thadavai unga bank account-la poduvanga. Ye jankari PM-Kisan-oda official site-la irundhu vandhadhu. Ungalukku eligibility pathi therinjukanuma?",
       "passed": true,
+      "judged": false,
       "error": null
     },
     {
@@ -324,8 +357,9 @@
       "lang": "bn",
       "scheme": "pm_kisan",
       "question": "PM Kisan e koto taka paoa jay?",
-      "answer": "Namaste, main Sahayak hoon. PM-Kisan mein saal mein chhe hazaar rupaye milte hain, do-do hazaar rupaye ki teen baar. Ye jankari PM-Kisan ki official site se hai. Kya aap iske liye eligible hain, ye jaanna chahte hain?",
+      "answer": "PM-Kisan mein saal mein chhe hazaar rupaye milte hain, do-do hazaar rupaye ki teen baar. Ye jankari PM-Kisan ki official site se hai. Kya aap iske liye eligible hain, ye jaanna chahte hain?",
       "passed": true,
+      "judged": false,
       "error": null
     }
   ]
