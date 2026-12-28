@@ -36,10 +36,19 @@ and get an answer grounded in official documents — plus a deterministic eligib
 
 ## Screenshots
 
+<div align="center">
+  <img src="docs/screenshots/call.gif" alt="Sahayak call page — press the phone button and the conversation starts" width="88%">
+  <br><sub><b>Call page</b> — /call · press the phone button, speak, watch the transcript appear</sub>
+</div>
+
+<div align="center">
+  <img src="docs/screenshots/line.gif" width="100%" alt="">
+</div>
+
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/call.png" alt="Sahayak call page — POOCHHO. SUNAO. JAANO."><br><sub><b>Call page</b> — /call · hex logo, orbit rings, one button to start a voice call</sub></td>
-<td width="50%"><img src="docs/screenshots/dashboard.png" alt="Sahayak dashboard — calls, schemes, eligibility check"><br><sub><b>Dashboard</b> — / · KPI cards, calls by scheme, recent calls, eligibility tester</sub></td>
+<td width="55%"><img src="docs/screenshots/dashboard.gif" alt="Sahayak dashboard — KPI cards count up, scheme bars grow"><br><sub><b>Dashboard</b> — / · KPI cards count up, bars grow</sub></td>
+<td width="45%"><img src="docs/screenshots/eligibility.gif" alt="Eligibility check — toggle, press check, verdict appears"><br><sub><b>Eligibility check</b> — same rules the voice agent calls</sub></td>
 </tr>
 </table>
 
@@ -48,7 +57,7 @@ and get an answer grounded in official documents — plus a deterministic eligib
 ## Architecture
 
 <div align="center">
-  <img src="docs/architecture.svg" alt="Sahayak architecture diagram" width="100%">
+  <img src="docs/screenshots/flow.gif" alt="Sahayak architecture — request and result flow" width="100%">
 </div>
 
 ```
@@ -74,11 +83,11 @@ Call ends
 
 | Language | Passed | Total |
 |---|---:|---:|
-| Hindi | 28 | 30 |
+| Hindi | 30 | 30 |
 | English | 2 | 2 |
 | Tamil | 1 | 1 |
 | Bengali | 1 | 1 |
-| **Total** | **32** | **34 (94.1%)** |
+| **Total** | **34** | **34 (100%)** |
 
 *Latest committed run is in `evals/report.json`. Each answer is checked by keywords; if the keyword check misses (the agent speaks numbers in words — "chhe hazaar"), an LLM judge compares the answer against the knowledge base.*
 
