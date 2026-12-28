@@ -35,3 +35,16 @@ A Central Sector scheme, 100% funded by the Government of India, operational fro
 - The department has withheld benefits in some suspected cases until physical verification — for example farmers who acquired land ownership after 01-02-2019, or cases where more than one family member is receiving the benefit. Such farmers should check their status on Know Your Status (KYS) or the Kisan eMitra chatbot.
 - Final eligibility is decided by the State/UT government, not by the phone assistant.
 - Never pay anyone to get PM-Kisan. No one should ask for money, an OTP or a PIN.
+
+
+## Common questions (PM-Kisan)
+
+- **Kaise register / apply karein?** — Registration State/UT government karti hai, land records ke aadhaar pe. Aap apne CSC (Common Service Centre), Patwari / Tehsil office ya state ke land record portal se apna naam check / add karwa sakte hain. Portal: pmkisan.gov.in.
+- **eKYC** — Beneficiary ko PM-Kisan portal pe Aadhaar-based eKYC (OTP) poori karni hoti hai.
+- **Status kaise check karein?** — pmkisan.gov.in -> "Know Your Status" (KYS), ya Kisan eMitra chatbot. Aadhaar number ya bank account number daal ke status dekha ja sakta hai.
+- **Paisa nahi aaya to kya karein?** — Pehle KYS pe status dekho: (1) eKYC complete hai?, (2) bank account Aadhaar se seeded hai?, (3) naam land record mein hai? Jo kami ho use CSC / Patwari / bank se theek karwao.
+- **Kya documents chahiye?** — Aadhaar, Aadhaar-seeded bank account, aur land record (khasra/khatauni).
+- **Paisa kab aata hai?** — Saal mein teen baar: April–July, August–November, December–March (har baar Rs 2,000).
+- **Kaun se kisan eligible nahi hain?** — Upar di gayi exclusion list (income tax payer, government employee, pensioner Rs 10,000+, minister/MP/MLA, professional, NRI, institutional land holder).
+- **Kya doosri family member bhi le sakta hai?** — Nahi, ek parivar (husband, wife, minor children) ko ek hi benefit milta hai. Do family members ko paisa milta dikhe to wo suspected case hai aur rok diya ja sakta hai.
+- **Grievance** — PM-Kisan portal pe complaint / grievance ka option hai; CSC ya Patwari office se bhi madad milti hai.

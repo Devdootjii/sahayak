@@ -26,3 +26,16 @@ A law (enacted 2005) that guarantees at least 100 days of wage employment in a f
 ## Things to know
 - A job card cannot be cancelled except for a duplicate, or if the whole household has permanently moved out of the Gram Panchayat.
 - Final eligibility and the job card are handled by the Gram Panchayat, not by the phone assistant.
+
+
+## Common questions (MGNREGA)
+
+- **Job card kaise banayein?** — Gram Panchayat mein household details (naam, umar, pata, bank/post office account, Aadhaar) ke saath apply karo. Job card free hai, 15 din mein milta hai, aur kam se kam 5 saal valid rehta hai.
+- **Kaam ke liye kaise apply karein?** — Job card ke kisi bhi adult member ka naam ho to Gram Panchayat, ward member ya Programme Officer se likhit ya mauhik (oral) apply kar sakte ho.
+- **Kitne din mein kaam milta hai?** — Application ke 15 din ke andar. Na mile to unemployment allowance milta hai.
+- **Kaam kitni door milega?** — Aam taur par gaon se 5 km ke andar. Agar kaam 5 km se door diya jaye to 10% extra wage milta hai.
+- **Wage kaise milti hai?** — Bank ya post office account mein. Wage rate Centre/State government notify karti hai (nrega.nic.in pe current rate).
+- **Kaam ki jagah kya suvidha milti hai?** — Peene ka paani, chhaya, first aid, aur bachchon ke liye creche (jahan zaroorat ho).
+- **Shikayat kaise karein?** — Gram Panchayat mein grievance register hota hai; district level pe Ombudsperson hota hai.
+- **Kya ek ghar ke sab log kaam kar sakte hain?** — Haan, job card pe naam wale sabhi adult members (18+) kaam ke liye apply kar sakte hain; 100 din ka entitlement poore household ka hota hai.
+- **Job card cancel ho sakta hai?** — Sirf duplicate hone pe, ya poora household gaon chhod ke permanently chala jaye.

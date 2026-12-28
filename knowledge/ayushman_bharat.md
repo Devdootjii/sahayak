@@ -32,3 +32,17 @@ Source: National Health Authority FAQ (nha.gov.in) and Press Information Bureau 
 - About 50 crore Ayushman cards have been issued; 39,728 hospitals are empanelled (as on December 2026).
 - Help and support: toll-free helpline 14555, Ayushman Sarathi (WhatsApp chatbot) and the Ayushman App.
 - Uttar Pradesh: on 27 December 2026 the UP Chief Minister announced a proposed expansion (Rs 5 lakh cover for all UP residents, and removing the six-member family condition for some ration card holders). Official guidelines are not out yet — treat it as an announcement, not a rule. Say: "UP sarkar ne announcement ki hai, par official guidelines abhi nahi aayi — portal pe check karo."
+
+
+## Common questions (Ayushman Bharat)
+
+- **Kya cover hota hai?** — Sirf hospitalisation (secondary aur tertiary care) — cashless treatment empanelled hospitals mein. OPD aur dawaiyan isme cover nahi hoti.
+- **Kya kisi bhi state ke hospital mein ilaaj ho sakta hai?** — Haan, portability hai — desh ke kisi bhi empanelled hospital mein cashless ilaaj mil sakta hai.
+- **Eligibility kaise check karein?** — beneficiary.nha.gov.in pe family name check karo, ya Ayushman App, ya helpline 14555 pe call karo.
+- **Ayushman card kaise banayein?** — beneficiary.nha.gov.in, Ayushman App, empanelled hospital, ya CSC se — Aadhaar eKYC ke saath. Card free hai.
+- **Kaun se documents chahiye?** — Aadhaar (eKYC ke liye). 70+ ke liye sirf Aadhaar.
+- **Card kho gaya to?** — Portal / Ayushman App se dobara download kar sakte hain.
+- **Kitne hospital hain?** — December 2026 tak 39,728 hospitals empanelled hain.
+- **Kitne ilaaj cover hote hain?** — 1,961 treatment procedures, 27 specialties.
+- **Kya private hospital mein bhi milta hai?** — Haan, agar hospital empanelled hai (private ya government dono).
+- **Madad / shikayat** — Toll-free helpline 14555, Ayushman Sarathi WhatsApp chatbot, Ayushman App.

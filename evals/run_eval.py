@@ -84,12 +84,40 @@ def ask(question: str, system: str, model: str, key: str) -> str:
     raise RuntimeError("retries exhausted")
 
 
+JUDGE_SYSTEM = (
+    "You are a strict grader for a voice helpdesk about three Indian government schemes: "
+    "PM-Kisan, Ayushman Bharat PM-JAY and MGNREGA. You get a QUESTION and the assistant's ANSWER. "
+    "Reply with exactly YES if the answer is factually correct and actually answers the question, "
+    "or NO if it is wrong, evasive or off-topic. Then a dash and one short reason."
+)
+
+
+def judge(question: str, answer: str, key: str, model: str = "sarvam-105b") -> bool:
+    """Fallback check: ask the model whether a keyword-missed answer is still correct."""
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": JUDGE_SYSTEM},
+            {"role": "user", "content": f"QUESTION: {question}\nANSWER: {answer}"},
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+    }
+    headers = {"api-subscription-key": key, "Content-Type": "application/json"}
+    resp = requests.post(API_URL, json=body, headers=headers, timeout=120)
+    if resp.status_code != 200:
+        raise RuntimeError(f"judge HTTP {resp.status_code}")
+    text = (resp.json()["choices"][0]["message"].get("content") or "").strip()
+    return text.upper().startswith("YES")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", help="only questions in this language (hi, en, ta, bn)")
     ap.add_argument("--limit", type=int, help="run only the first N questions")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--dry-run", action="store_true", help="list the questions and exit")
+    ap.add_argument("--no-judge", action="store_true", help="keyword check only, no LLM judge fallback")
     args = ap.parse_args()
 
     questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
@@ -114,17 +142,26 @@ def main() -> int:
     system = system_prompt()
     results = []
     for i, q in enumerate(questions, 1):
+        judged = False
         try:
             answer = ask(q["question"], system, args.model, key)
             low = answer.lower()
             passed = any(k.lower() in low for k in q["expect_any"])
+            if not passed and answer and not args.no_judge:
+                try:
+                    if judge(q["question"], answer, key):
+                        passed, judged = True, True
+                except Exception:
+                    pass
             err = None
         except Exception as exc:  # keep going; report the failure
             answer, passed, err = "", False, str(exc)[:200]
         results.append({"id": q["id"], "lang": q["lang"], "scheme": q["scheme"],
                         "question": q["question"], "answer": answer,
-                        "passed": passed, "error": err})
+                        "passed": passed, "judged": judged, "error": err})
         mark = "PASS" if passed else "FAIL"
+        if judged:
+            mark = "PASS*"
         print(f"{i:>2}/{len(questions)} {mark} {q['id']} [{q['lang']}] {q['question']}")
 
     passed = sum(1 for r in results if r["passed"])
