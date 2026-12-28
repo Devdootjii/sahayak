@@ -25,3 +25,10 @@ Source: National Health Authority FAQ (nha.gov.in) and Press Information Bureau 
 ## Check eligibility
 - beneficiary.nha.gov.in — check the family name on the beneficiary list; the portal also lists the helpline number.
 - Final eligibility is decided by the National Health Authority, not by the phone assistant.
+
+## December 2026 updates (PIB)
+- West Bengal joined the scheme in 2026. Now all 36 States and Union Territories implement AB PM-JAY (pan-India coverage).
+- Since March 2024, about 37 lakh families of ASHA workers, Anganwadi Workers (AWW) and Anganwadi Helpers (AWH) are also covered.
+- About 50 crore Ayushman cards have been issued; 39,728 hospitals are empanelled (as on December 2026).
+- Help and support: toll-free helpline 14555, Ayushman Sarathi (WhatsApp chatbot) and the Ayushman App.
+- Uttar Pradesh: on 27 December 2026 the UP Chief Minister announced a proposed expansion (Rs 5 lakh cover for all UP residents, and removing the six-member family condition for some ration card holders). Official guidelines are not out yet — treat it as an announcement, not a rule. Say: "UP sarkar ne announcement ki hai, par official guidelines abhi nahi aayi — portal pe check karo."
