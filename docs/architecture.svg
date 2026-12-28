@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-label="Sahayak architecture">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#FE703B"/>
+    </marker>
+    <style>
+      .box { fill:#141210; stroke:#FBF8F1; stroke-opacity:.20; stroke-width:1.2 }
+      .hot { fill:#1a1713; stroke:#FE703B; stroke-width:1.4 }
+      .t   { font: 700 17px 'Maven Pro', 'Segoe UI', Arial, sans-serif; fill:#FBF8F1 }
+      .s   { font: 500 13px 'Maven Pro', 'Segoe UI', Arial, sans-serif; fill:#9a948a }
+      .lbl { font: 700 11px 'Maven Pro', 'Segoe UI', Arial, sans-serif; fill:#FE703B; letter-spacing:1.5px }
+      .ln  { stroke:#FE703B; stroke-width:1.6; fill:none; marker-end:url(#arr) }
+    </style>
+  </defs>
+
+  <rect width="1120" height="610" fill="#0b0a08"/>
+  <text x="40" y="42" class="lbl">SAHAYAK  ·  ARCHITECTURE</text>
+
+  <!-- Row 1: caller -> page -> proxy -->
+  <rect x="40"  y="64" width="300" height="88" rx="14" class="box"/>
+  <text x="62" y="98"  class="t">Caller</text>
+  <text x="62" y="122" class="s">phone or browser — any Indian language</text>
+
+  <rect x="400" y="64" width="300" height="88" rx="14" class="box"/>
+  <text x="422" y="98"  class="t">/call page</text>
+  <text x="422" y="122" class="s">Sarvam browser SDK — voice session</text>
+
+  <rect x="760" y="64" width="320" height="88" rx="14" class="box"/>
+  <text x="782" y="98"  class="t">/api/sarvam/ proxy</text>
+  <text x="782" y="122" class="s">adds X-API-Key server-side · rate limited</text>
+
+  <path d="M340 108H392" class="ln"/>
+  <path d="M700 108H752" class="ln"/>
+
+  <!-- Row 2: voice agent, knowledge base, eligibility rules -->
+  <rect x="760" y="200" width="320" height="96" rx="14" class="hot"/>
+  <text x="782" y="234" class="t">Voice Agent — Samvaad</text>
+  <text x="782" y="258" class="s">ASR → LLM → TTS, in 11 languages</text>
+  <text x="782" y="278" class="s">system prompt: agent/system_prompt.md</text>
+
+  <rect x="400" y="200" width="300" height="96" rx="14" class="box"/>
+  <text x="422" y="234" class="t">Knowledge base</text>
+  <text x="422" y="258" class="s">knowledge/*.md — official sources</text>
+  <text x="422" y="278" class="s">PM-Kisan · Ayushman Bharat · MGNREGA</text>
+
+  <rect x="40" y="200" width="300" height="96" rx="14" class="box"/>
+  <text x="62" y="234" class="t">Eligibility rules</text>
+  <text x="62" y="258" class="s">tools/eligibility.py — deterministic</text>
+  <text x="62" y="278" class="s">POST /api/eligibility</text>
+
+  <path d="M920 152V192" class="ln"/>
+  <path d="M760 248H708" class="ln"/>
+  <path d="M400 248H348" class="ln"/>
+
+  <!-- Row 3: after the call -> dashboard -->
+  <rect x="760" y="352" width="320" height="96" rx="14" class="box"/>
+  <text x="782" y="386" class="t">After the call</text>
+  <text x="782" y="410" class="s">webhook → POST /webhook/call</text>
+  <text x="782" y="430" class="s">web call → POST /api/log-web-call</text>
+
+  <rect x="400" y="352" width="300" height="96" rx="14" class="box"/>
+  <text x="422" y="386" class="t">Dashboard</text>
+  <text x="422" y="410" class="s">/ · calls · schemes · eval</text>
+  <text x="422" y="430" class="s">GET /api/stats · /api/calls</text>
+
+  <path d="M920 296V344" class="ln"/>
+  <path d="M760 400H708" class="ln"/>
+
+  <!-- note -->
+  <rect x="40" y="490" width="1040" height="76" rx="14" class="box"/>
+  <text x="62" y="524" class="t">Sarvam products in the stack</text>
+  <text x="62" y="548" class="s">Voice Agents (Samvaad) · Chat Completions (sarvam-105b-conversations) · Document AI</text>
+</svg>

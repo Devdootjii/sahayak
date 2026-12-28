@@ -212,10 +212,12 @@ function renderKpis(st){
   $("kpis").innerHTML = items.map(([l, v, n], i) =>
     `<div class="kpi"><div class="v" data-target="${esc(v)}" id="kv${i}">${esc(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></div>`
   ).join("");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   items.forEach(([l, v], i) => {
     const num = parseFloat(String(v).replace(/[^0-9.]/g, ""));
     if (!isFinite(num) || String(v).replace(/[0-9.]/g, "") !== "") return;  // only plain numbers
     const el = $("kv" + i);
+    if (reduce) { el.textContent = v; return; }
     const start = performance.now(), dur = 650;
     const tick = now => {
       const t = Math.min(1, (now - start) / dur);

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Sahayak — voice helpdesk for Indian government schemes">
+  <defs>
+    <radialGradient id="glow" cx="18%" cy="-15%" r="90%">
+      <stop offset="0%" stop-color="#FE703B" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#FE703B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FE703B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9166"/>
+      <stop offset="1" stop-color="#FE703B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" fill="#0b0a08"/>
+  <rect width="1280" height="360" fill="url(#glow)"/>
+
+  <!-- faint grid -->
+  <g stroke="#FBF8F1" stroke-opacity="0.035">
+    <path d="M0 90H1280M0 180H1280M0 270H1280"/>
+    <path d="M160 0V360M320 0V360M480 0V360M640 0V360M800 0V360M960 0V360M1120 0V360"/>
+  </g>
+
+  <!-- orbit motif (right) -->
+  <g transform="translate(1040,180)">
+    <circle r="150" fill="none" stroke="#FBF8F1" stroke-opacity="0.14"/>
+    <circle r="112" fill="none" stroke="#FBF8F1" stroke-opacity="0.22" stroke-dasharray="4 7"/>
+    <circle r="74"  fill="none" stroke="#FBF8F1" stroke-opacity="0.12"/>
+    <circle cx="0" cy="-150" r="6" fill="#FE703B"/>
+    <circle cx="112" cy="0" r="4" fill="#FBF8F1"/>
+    <circle cx="-79" cy="79" r="3" fill="#FE703B" fill-opacity="0.8"/>
+    <polygon points="0,-40 34.6,-20 34.6,20 0,40 -34.6,20 -34.6,-20" fill="none" stroke="#FBF8F1" stroke-width="2"/>
+    <polygon points="0,-21 18.2,-10.5 18.2,10.5 0,21 -18.2,10.5 -18.2,-10.5" fill="#FE703B"/>
+  </g>
+
+  <!-- header label -->
+  <text x="64" y="70" font-family="Maven Pro, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700"
+        letter-spacing="3" fill="#FE703B">SARVAM YEAR-END HACKATHON  ·  DEC 25–30, 2026</text>
+
+  <!-- logo + title -->
+  <g transform="translate(92,146)">
+    <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="none" stroke="#FBF8F1" stroke-width="2"/>
+    <polygon points="0,-24 20.8,-12 20.8,12 0,24 -20.8,12 -20.8,-12" fill="url(#orange)"/>
+  </g>
+  <text x="150" y="176" font-family="Maven Pro, Segoe UI, Arial, sans-serif" font-size="84" font-weight="900"
+        letter-spacing="4" fill="#FBF8F1">SAHAYAK</text>
+
+  <!-- tagline -->
+  <text x="64" y="232" font-family="Maven Pro, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800"
+        letter-spacing="1.5" fill="#FBF8F1">POOCHHO. SUNAO. <tspan fill="#FE703B">JAANO.</tspan></text>
+
+  <text x="64" y="266" font-family="Maven Pro, Segoe UI, Arial, sans-serif" font-size="17" fill="#9a948a">
+    Voice helpdesk for Indian government schemes — answers from official documents, in your language.
+  </text>
+
+  <!-- scheme chips -->
+  <g font-family="Maven Pro, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FBF8F1">
+    <rect x="64"  y="290" width="120" height="34" rx="17" fill="#141210" stroke="#FBF8F1" stroke-opacity="0.18"/>
+    <text x="88"  y="312">PM-Kisan</text>
+    <rect x="198" y="290" width="170" height="34" rx="17" fill="#141210" stroke="#FBF8F1" stroke-opacity="0.18"/>
+    <text x="222" y="312">Ayushman Bharat</text>
+    <rect x="382" y="290" width="130" height="34" rx="17" fill="#141210" stroke="#FBF8F1" stroke-opacity="0.18"/>
+    <text x="406" y="312">MGNREGA</text>
+  </g>
+</svg>

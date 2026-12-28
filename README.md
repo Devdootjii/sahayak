@@ -1,132 +1,161 @@
-# Sahayak — voice-first helpdesk for Indian government schemes
+<div align="center">
+  <img src="docs/banner.svg" alt="Sahayak — voice helpdesk for Indian government schemes" width="100%">
+</div>
 
-**Live:** https://sahayak-1hi1.onrender.com/call · **Dashboard:** https://sahayak-1hi1.onrender.com/ · **Eval:** 32/34 (94.1%)
+<br>
 
-**Sarvam Year-End Hackathon 2026 (Dec 25–30) submission.**
+<p align="center">
+  <a href="https://sahayak-1hi1.onrender.com/call"><img alt="Call Sahayak — live" src="https://img.shields.io/badge/CALL_SAHAYAK-LIVE-FE703B?style=for-the-badge&labelColor=0b0a08"></a>
+  <a href="https://sahayak-1hi1.onrender.com/"><img alt="Open the dashboard" src="https://img.shields.io/badge/DASHBOARD-OPEN-FE703B?style=for-the-badge&labelColor=0b0a08"></a>
+  <a href="#quick-start"><img alt="Quick start" src="https://img.shields.io/badge/QUICK_START-RUN_LOCALLY-FE703B?style=for-the-badge&labelColor=0b0a08"></a>
+</p>
 
-Call a phone number, ask in your own language about **PM-Kisan**, **Ayushman Bharat (PM-JAY)** or **MGNREGA**, and get an answer from official documents — plus a deterministic eligibility check and a WhatsApp summary after the call.
+<p align="center">
+  <img alt="Sarvam Year-End Hackathon 2026" src="https://img.shields.io/badge/Sarvam_Year--End_Hackathon-2026-FE703B?style=flat-square&labelColor=0b0a08">
+  <img alt="Voice Agents — Samvaad" src="https://img.shields.io/badge/Voice_Agents-Samvaad-FE703B?style=flat-square&labelColor=0b0a08">
+  <img alt="Eval — 34 questions, 4 languages" src="https://img.shields.io/badge/eval-34_questions_·_4_languages-FE703B?style=flat-square&labelColor=0b0a08">
+  <img alt="Python 3.12, FastAPI" src="https://img.shields.io/badge/Python_3.12-FastAPI-FE703B?style=flat-square&labelColor=0b0a08">
+</p>
 
-## What is in the box
+<p align="center"><b>Sahayak is a voice-first helpdesk for Indian government schemes.</b><br>
+Call or open a page, ask in your own language about <b>PM-Kisan</b>, <b>Ayushman Bharat PM-JAY</b> or <b>MGNREGA</b>,
+and get an answer grounded in official documents — plus a deterministic eligibility check and a live call dashboard.</p>
 
-| Part | What it does | Sarvam product |
-|---|---|---|
-| `agent/system_prompt.md` | The voice agent's instructions (Hindi/Hinglish examples, truth rules, no-Aadhaar rule) | Voice Agents (Samvaad) |
-| `knowledge/*.md` | Facts for the three schemes, each with official sources | Document AI (parses the PDFs) |
-| `tools/eligibility.py` | Eligibility rules as code — the model never decides eligibility | — |
-| `backend/main.py` | Call webhook, eligibility API, dashboard API | — |
-| `dashboard/index.html` | Live call dashboard + eligibility tester | — |
-| `evals/` | 34 questions in 4 languages + accuracy script | Chat Completions (`sarvam-105b-conversations`) |
-| `scripts/build_kb.py` | Official PDF -> Markdown via Document AI | Document AI |
+---
+
+## What it does
+
+- **Talk, don't type** — open the call page, press the phone button and speak in Hindi, English or any Indian language. The agent listens, thinks and replies in the same language.
+- **Answers from official documents** — every fact comes from a knowledge base built from official sources (pmkisan.gov.in, nha.gov.in, dord.gov.in, PIB, India Code). No invented amounts or dates.
+- **Eligibility as code, not a guess** — the agent collects a few answers and calls a deterministic rules engine (`tools/eligibility.py`). The model never decides eligibility.
+- **Safety built in** — the agent never asks for an Aadhaar number, OTP, account number or PIN, and tells callers to stop if they start reading them out.
+- **Live call dashboard** — every call (web or phone webhook) lands on the dashboard: status, duration, language, scheme, transcript.
+- **Measured, not claimed** — a 34-question eval set in 4 languages, with keyword checks and an LLM-judge fallback.
+
+---
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/call.png" alt="Sahayak call page — POOCHHO. SUNAO. JAANO."><br><sub><b>Call page</b> — /call · hex logo, orbit rings, one button to start a voice call</sub></td>
+<td width="50%"><img src="docs/screenshots/dashboard.png" alt="Sahayak dashboard — calls, schemes, eligibility check"><br><sub><b>Dashboard</b> — / · KPI cards, calls by scheme, recent calls, eligibility tester</sub></td>
+</tr>
+</table>
+
+---
 
 ## Architecture
 
+<div align="center">
+  <img src="docs/architecture.svg" alt="Sahayak architecture diagram" width="100%">
+</div>
+
 ```
- Caller's phone
-      |
-      v
- Sarvam Voice Agents (Samvaad)  --inbound number-->  agent (system_prompt.md)
-      |                                             |
-      |  eligibility_check tool                     |  answers from Knowledge Base
-      v                                             v
- backend /api/eligibility                    knowledge/*.md  <- Document AI <- official PDFs
-      |
-      |  after the call: POST /webhook/call (transcript, variables)
-      v
- backend -> backend/data/calls.jsonl -> dashboard (http://localhost:8000)
-         -> backend/data/summaries.jsonl -> WhatsApp summary
+Caller (phone / browser)
+   └─► /call page ──► /api/sarvam/ proxy ──► Sarvam Voice Agents (Samvaad)
+                                               │  ASR → LLM → TTS
+                                               ├─► knowledge/*.md  (KB query)
+                                               └─► tools/eligibility.py  (POST /api/eligibility)
+Call ends
+   └─► POST /webhook/call  (or POST /api/log-web-call for browser calls)
+          └─► backend/data/calls.jsonl ──► Dashboard (/)
 ```
+
+- The browser SDK talks to **our own proxy** (`/api/sarvam/`), which adds the `X-API-Key` server-side — the key never reaches the browser.
+- The proxy is rate-limited (30 requests/min per IP).
+- The knowledge base is attached in the Samvaad dashboard; the agent calls the KB query tool automatically on factual questions.
+
+---
+
+## Evaluation
+
+34 questions across Hindi, English, Tamil and Bengali — `evals/questions.json`, run with `evals/run_eval.py`.
+
+| Language | Passed | Total |
+|---|---:|---:|
+| Hindi | 28 | 30 |
+| English | 2 | 2 |
+| Tamil | 1 | 1 |
+| Bengali | 1 | 1 |
+| **Total** | **32** | **34 (94.1%)** |
+
+*Latest committed run is in `evals/report.json`. Each answer is checked by keywords; if the keyword check misses (the agent speaks numbers in words — "chhe hazaar"), an LLM judge compares the answer against the knowledge base.*
+
+```bash
+python evals/run_eval.py            # all 34 questions
+python evals/run_eval.py --lang hi  # Hindi only
+python evals/run_eval.py --dry-run  # list the questions
+```
+
+---
+
+## Tech stack
+
+| Layer | What we used |
+|---|---|
+| Voice agent | Sarvam Voice Agents (Samvaad) — system prompt, greeting, language switching, voice |
+| Chat model (eval + judge) | Sarvam Chat Completions — `sarvam-105b-conversations`, `sarvam-105b` |
+| Document AI | Sarvam Document AI — `scripts/build_kb.py` turns official PDFs into Markdown |
+| Backend | Python 3.12, FastAPI, uvicorn |
+| Web call page | Sarvam browser SDK (`@sarvam/voice-agents-sdk`) + `/api/sarvam/` proxy |
+| Dashboard | Single-page HTML/CSS/JS — no framework, no build step |
+| Hosting | Render (free web service) |
+
+---
 
 ## Repo map
 
 ```
-agent/        voice agent prompt, conversation flow, tool schema
+agent/        voice agent system prompt, conversation flow, tool schema
 knowledge/    scheme facts + sources (the knowledge base)
 tools/        eligibility rules + tests
-backend/      FastAPI webhook + API + widget session proxy
-web/          public landing page with the Sarvam voice widget (/call)
-dashboard/    single-page call dashboard
-evals/        questions.json + run_eval.py
+backend/      FastAPI webhook + API + session proxy
+web/          call page (/call) with the Sarvam browser SDK
+dashboard/    single-page call dashboard (/)
+evals/        questions.json + run_eval.py + report.json
 scripts/      build_kb.py (Document AI)
-docs/         demo_script.md, submission_checklist.md
+docs/         banner, architecture, screenshots, demo script, deploy guide, checklist
 ```
 
-## Run it locally
+---
+
+## Quick start
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env          # put your SARVAM_API_KEY in .env
+cp .env.example .env                                 # fill in your keys and agent IDs
 python tools/test_eligibility.py
 
 uvicorn backend.main:app --reload --port 8000
-# open http://localhost:8000
+# call page  → http://localhost:8000/call
+# dashboard  → http://localhost:8000/
 ```
 
-The webhook needs a public URL for Sarvam to reach it: use ngrok (`ngrok http 8000`) or deploy the backend (Render / Railway / Fly).
+`.env` needs:
 
-## Web widget (no phone number needed)
-
-`GET /call` is a public page with the Sarvam voice widget — visitors talk to the agent straight from the browser.
-
-1. In the Sarvam dashboard open your agent -> **Deploy with Code** -> **Embed**, and copy the three IDs.
-2. Put them in `.env`:
-
-   ```
-   SAHAYAK_APP_ID=...
-   SAHAYAK_ORG_ID=...
-   SAHAYAK_WORKSPACE_ID=...
-   ```
-
-3. Restart the backend and open `http://localhost:8000/call`.
-
-How it works: the widget calls `GET /api/sarvam/orgs/{org}/workspaces/{ws}/apps/{app}/url` on this server. The server adds the `X-API-Key` header and forwards it to `https://apps.sarvam.ai/api/app-runtime/...`, returning `{url, reference_id}`. The API key never reaches the browser. The proxy is rate-limited to 30 requests per minute per IP.
-
-To share the page publicly, expose the backend with ngrok (`ngrok http 8000`) and send the `/call` link — or deploy the backend.
-
-## Build the voice agent (dashboard, ~15 minutes)
-
-1. Sign in to the Sarvam dashboard (Indus API key from **Settings -> API Key**).
-2. **Voice Agents (Samvaad) -> create agent**.
-   - Paste the instructions from `agent/system_prompt.md` (everything after the `---` line).
-   - Language: allow the caller's language (the platform supports Hindi, Bengali, Gujarati, Kannada, Malayalam, Tamil, Telugu, Punjabi, Sanskrit, Odia, Marathi, English, Assamese).
-   - Add the tools from `agent/tools_schema.json` if your plan has tool calling; otherwise the agent reads the verdict out of the tool result the backend returns.
-3. **Knowledge Base**: upload `knowledge/pm_kisan.md`, `knowledge/ayushman_bharat.md`, `knowledge/mgnrega.md` (or paste them into the prompt's KNOWLEDGE BASE section).
-4. **Phone number**: Deploy -> Phone Numbers. Rent a number from Sarvam, or connect Exotel / Twilio / Plivo / your SIP trunk.
-5. **Inbound deployment**: connect the number to this agent so people can call it.
-6. **Webhook**: set the after-call webhook URL to `https://<your-public-url>/webhook/call`.
-7. Test with a real call from your phone. Write down what broke and fix it.
-
-## Run the eval
-
-```bash
-export SARVAM_API_KEY=sk_...
-python evals/run_eval.py              # all 34 questions
-python evals/run_eval.py --lang hi    # Hindi only
-python evals/run_eval.py --dry-run    # list the questions
+```
+SARVAM_API_KEY=sk_samvaad_...      # Voice Agents (Samvaad) key
+SAHAYAK_ORG_ID=...
+SAHAYAK_WORKSPACE_ID=...
+SAHAYAK_APP_ID=...                 # the agent (app) id
+SAHAYAK_CHAT_API_KEY=sk_...        # Indus key — only for the eval
 ```
 
-Writes `evals/report.json` with accuracy overall and per language.
+Deployment steps: [`docs/deploy.md`](docs/deploy.md) · Demo script: [`docs/demo_script.md`](docs/demo_script.md)
 
-## Use Document AI on a new official PDF
-
-```bash
-python scripts/build_kb.py data/pdfs/pmkisan_faq.pdf --lang en-IN --out knowledge/raw
-```
-
-## Data and privacy
-
-- No Aadhaar number, OTP, account number or PIN is ever asked for or stored.
-- Calls are stored as JSONL locally in `backend/data/` (transcript + variables).
-- Sahayak is an information service, not a government office.
+---
 
 ## Sources
 
-See `knowledge/sources.md` — every fact comes from an official page (pmkisan.gov.in, nha.gov.in, dord.gov.in, PIB, India Code).
+Every fact in `knowledge/*.md` comes from an official page — full list in [`knowledge/sources.md`](knowledge/sources.md).
+Key sources: [pmkisan.gov.in](https://www.pmkisan.gov.in/) · [nha.gov.in](https://nha.gov.in/) · [dord.gov.in](https://www.dord.gov.in/) · [PIB](https://www.pib.gov.in/) · [India Code](https://www.indiacode.nic.in/).
 
-## Troubleshooting
+---
 
-- `401 Authentication failed` from `/api/sarvam/...` even with an Active Samvaad API key —
-  see `docs/known_issues.md` (tracked, reported to Sarvam; use Test agent in the dashboard meanwhile).
-- `Agent IDs not set` banner on `/call` — check `.env` has `SAHAYAK_APP_ID`, `SAHAYAK_ORG_ID`,
-  `SAHAYAK_WORKSPACE_ID`, then restart the backend (it reads `.env` on start).
-- `404` on `/call` — old copy of the repo; run `git pull` and restart.
+## Disclaimer
+
+Sahayak is an information service, not a government office. Answers are drawn from official sources; final eligibility is decided by the State/UT government, the National Health Authority or the Gram Panchayat. No Aadhaar number, OTP, account number or PIN is ever asked for or stored.
+
+<p align="center"><sub>Sahayak · Sarvam Year-End Hackathon · Dec 25–30, 2026</sub></p>
