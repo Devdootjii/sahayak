@@ -1,0 +1,19 @@
+name: keepalive
+
+# Render free instances sleep after ~15 minutes without traffic and answer 502/503
+# until they wake up. This pings the health endpoint so the link stays live.
+# GitHub's cron is best-effort (can be delayed) — for a guaranteed ping also add
+# an external monitor such as cron-job.org or UptimeRobot on /health every 5 min.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Sahayak health endpoint
+        run: |
+          curl -sS -m 90 -o /dev/null -w "health: %{http_code}\n" https://sahayak-1hi1.onrender.com/health
